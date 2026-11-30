@@ -13,6 +13,8 @@ public class VrAvatar : NetworkBehaviour
     [SerializeField] private Transform leftHand;
     [SerializeField] private Transform rightHand;
 
+    public Transform Head => head;
+
     [Tooltip("Renderers the owner should not see (e.g. the head mesh).")]
     [SerializeField] private Renderer[] hideForOwner;
 

@@ -610,6 +610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 198584781}
   target: {fileID: 657184243215204577}
   rotationSpeed: 5
@@ -843,6 +844,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1821634853}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1821634855}
   m_SourcePrefab: {fileID: 100100000, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
 --- !u!1 &79004006
 GameObject:
@@ -2042,6 +2046,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 98283a4dba533274091c3bf888318bca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2034639549}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 98283a4dba533274091c3bf888318bca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2034639551}
   m_SourcePrefab: {fileID: 100100000, guid: 98283a4dba533274091c3bf888318bca, type: 3}
 --- !u!1 &282248912
 GameObject:
@@ -2804,6 +2811,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1729569095}
   target: {fileID: 657184243215204577}
   rotationSpeed: 5
@@ -2867,6 +2875,87 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: e9d3941c2c63bec4fabe2f2b58d411b4, type: 3}
   m_PrefabInstance: {fileID: 1720286679}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &400821605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400821599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 400821604}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 5
+    OriginatingState: -1459219776
+    DestinationState: 1907624015
+    TransitionDuration: 0.4
+    TriggerNameHash: 1907624015
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: 1880700611
+    TransitionDuration: 0.12
+    TriggerNameHash: 1880700611
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -703988440
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 9
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!1 &403844514
 GameObject:
   m_ObjectHideFlags: 0
@@ -2979,6 +3068,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1323981349}
   target: {fileID: 657184243215204577}
   rotationSpeed: 5
@@ -3037,6 +3127,87 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
   m_PrefabInstance: {fileID: 1666294812}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &404674572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404674565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 404674571}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 5
+    OriginatingState: -1459219776
+    DestinationState: 1907624015
+    TransitionDuration: 0.4
+    TriggerNameHash: 1907624015
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: 1880700611
+    TransitionDuration: 0.12
+    TriggerNameHash: 1880700611
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -703988440
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 9
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!1001 &406616391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6023,6 +6194,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1ec87e1303aa392409de4723abd1aa78, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1322257947}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1ec87e1303aa392409de4723abd1aa78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1322257952}
   m_SourcePrefab: {fileID: 100100000, guid: 1ec87e1303aa392409de4723abd1aa78, type: 3}
 --- !u!1 &840733430
 GameObject:
@@ -8831,6 +9005,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1307136210}
   target: {fileID: 657184243215204577}
   rotationSpeed: 5
@@ -9117,6 +9292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 600605031}
   target: {fileID: 657184243215204577}
   rotationSpeed: 2
@@ -9180,6 +9356,87 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 1ec87e1303aa392409de4723abd1aa78, type: 3}
   m_PrefabInstance: {fileID: 828893326}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1322257952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322257940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 1322257951}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 5
+    OriginatingState: -1459219776
+    DestinationState: 1907624015
+    TransitionDuration: 0.4
+    TriggerNameHash: 1907624015
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: 1880700611
+    TransitionDuration: 0.12
+    TriggerNameHash: 1880700611
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -703988440
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 9
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!4 &1323981349 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8385327893941879212, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
@@ -9478,6 +9735,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 239021218}
   target: {fileID: 657184243215204577}
   rotationSpeed: 5
@@ -9536,6 +9794,87 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
   m_PrefabInstance: {fileID: 1556069296}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1376963125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376963116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 1376963124}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 5
+    OriginatingState: -1459219776
+    DestinationState: 1907624015
+    TransitionDuration: 0.4
+    TriggerNameHash: 1907624015
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: 1880700611
+    TransitionDuration: 0.12
+    TriggerNameHash: 1880700611
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -703988440
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 9
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!1 &1390411407
 GameObject:
   m_ObjectHideFlags: 0
@@ -9989,7 +10328,7 @@ MonoBehaviour:
   NetworkManagerExpanded: 0
   NetworkConfig:
     ProtocolVersion: 0
-    NetworkTransport: {fileID: 0}
+    NetworkTransport: {fileID: 1455191106}
     PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
@@ -10059,7 +10398,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkBootstrap
   role: 0
-  hostIp: 192.168.0.10
+  hostIp: 127.0.0.1
   port: 7777
   vrAvatarPrefab: {fileID: 164370225707395764, guid: f4b08ae30a6f3d941b49abb09c9c8ba3, type: 3}
 --- !u!1 &1464943252
@@ -10948,6 +11287,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1376963121}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1376963125}
   m_SourcePrefab: {fileID: 100100000, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
 --- !u!1001 &1572535162
 PrefabInstance:
@@ -11554,6 +11896,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
       insertIndex: -1
       addedObject: {fileID: 404674570}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 404674572}
   m_SourcePrefab: {fileID: 100100000, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
 --- !u!1001 &1673160902
 PrefabInstance:
@@ -11976,6 +12321,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e9d3941c2c63bec4fabe2f2b58d411b4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 400821603}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e9d3941c2c63bec4fabe2f2b58d411b4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 400821605}
   m_SourcePrefab: {fileID: 100100000, guid: e9d3941c2c63bec4fabe2f2b58d411b4, type: 3}
 --- !u!1 &1721701555
 GameObject:
@@ -11986,6 +12334,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1721701557}
+  - component: {fileID: 1721701558}
   - component: {fileID: 1721701556}
   m_Layer: 0
   m_Name: TherapistControl
@@ -12006,6 +12355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6abeb23499ca6b647a2bde418c7d7dcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TherapistControl
+  ShowTopMostFoldoutHeaderGroup: 1
   npcs:
   - label: black sweater (right, middle)
     animator: {fileID: 1322257951}
@@ -12141,6 +12491,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 662975999}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1721701558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721701555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2798073052
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 1
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!4 &1729569095 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -1895237840947003854, guid: e9d3941c2c63bec4fabe2f2b58d411b4, type: 3}
@@ -12744,6 +13121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 601700172}
   target: {fileID: 657184243215204577}
   rotationSpeed: 5
@@ -12807,6 +13185,87 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
   m_PrefabInstance: {fileID: 73624224}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1821634855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821634849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 1821634854}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 5
+    OriginatingState: -1459219776
+    DestinationState: 1907624015
+    TransitionDuration: 0.4
+    TriggerNameHash: 1907624015
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: 1880700611
+    TransitionDuration: 0.12
+    TriggerNameHash: 1880700611
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -703988440
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 9
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!1 &1838438740
 GameObject:
   m_ObjectHideFlags: 0
@@ -14218,6 +14677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
+  ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1033634302}
   target: {fileID: 657184243215204577}
   rotationSpeed: 2
@@ -14281,6 +14741,87 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 98283a4dba533274091c3bf888318bca, type: 3}
   m_PrefabInstance: {fileID: 282242215}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2034639551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034639542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 2034639550}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 5
+    OriginatingState: -1459219776
+    DestinationState: 1907624015
+    TransitionDuration: 0.4
+    TriggerNameHash: 1907624015
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: 1880700611
+    TransitionDuration: 0.12
+    TriggerNameHash: 1880700611
+    TransitionIndex: 0
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -703988440
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 9
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+  AnimatorParametersExpanded: 0
 --- !u!1 &2035489269
 GameObject:
   m_ObjectHideFlags: 0
@@ -31479,6 +32020,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4428885915137047493}
+  - component: {fileID: 5061735583501669926}
+  - component: {fileID: 5061735583501669925}
   m_Layer: 0
   m_Name: Empty_chairRotation
   m_TagString: Untagged
@@ -31486,6 +32029,79 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5061735583501669925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5061735583501669924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &5061735583501669926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5061735583501669924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2211737836
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!23 &5070302587428936736
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31584,6 +32200,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4452464134311672251}
+  - component: {fileID: 5080660153053434971}
+  - component: {fileID: 5080660153053434972}
   m_Layer: 0
   m_Name: Empty_chairRotation
   m_TagString: Untagged
@@ -31591,6 +32209,79 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5080660153053434971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153053434970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &5080660153053434972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153053434970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1915973935
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &5080660153733174047
 GameObject:
   m_ObjectHideFlags: 0
@@ -31600,6 +32291,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4452464134974635774}
+  - component: {fileID: 5080660153733174048}
+  - component: {fileID: 5080660153733174049}
   m_Layer: 0
   m_Name: Empty_chairRotation
   m_TagString: Untagged
@@ -31607,6 +32300,79 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5080660153733174048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153733174047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &5080660153733174049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153733174047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2375352430
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &5080660153744065410
 GameObject:
   m_ObjectHideFlags: 0
@@ -31616,6 +32382,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4452464135095889507}
+  - component: {fileID: 5080660153744065411}
+  - component: {fileID: 5080660153744065412}
   m_Layer: 0
   m_Name: Empty_chairRotation
   m_TagString: Untagged
@@ -31623,6 +32391,79 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5080660153744065411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153744065410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &5080660153744065412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153744065410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 4277905054
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &5080660153747290033
 GameObject:
   m_ObjectHideFlags: 0
@@ -31632,6 +32473,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4452464135094770256}
+  - component: {fileID: 5080660153747290034}
+  - component: {fileID: 5080660153747290035}
   m_Layer: 0
   m_Name: Empty_chairRotation
   m_TagString: Untagged
@@ -31639,6 +32482,79 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5080660153747290034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153747290033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &5080660153747290035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153747290033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 2939448896
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!1 &5080660153798933581
 GameObject:
   m_ObjectHideFlags: 0
@@ -31648,6 +32564,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4452464135040504236}
+  - component: {fileID: 5080660153798933582}
+  - component: {fileID: 5080660153798933583}
   m_Layer: 0
   m_Name: Empty_chairRotation
   m_TagString: Untagged
@@ -31655,6 +32573,79 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5080660153798933582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153798933581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!114 &5080660153798933583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5080660153798933581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 270296309
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!23 &5103752525055200092
 MeshRenderer:
   m_ObjectHideFlags: 0
