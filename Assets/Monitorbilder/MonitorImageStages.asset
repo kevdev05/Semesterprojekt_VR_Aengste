@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 898c34ea02c046a5a70a1b68e1aaef39, type: 3}
+  m_Name: MonitorImageStages
+  m_EditorClassIdentifier: Assembly-CSharp::MonitorImageStages
+  neutral:
+  - {fileID: 2800000, guid: d27c1c1c5e6d9fa41ace45f34d62e24c, type: 3}
+  - {fileID: 2800000, guid: e3f2f1fd6c4d0be44a9dee1447aac785, type: 3}
+  - {fileID: 2800000, guid: d6d7c89ddbde4ed46ad9a0ebd783007a, type: 3}
+  - {fileID: 2800000, guid: e52f2d5dd0a26c04f98531c06c5e8dbf, type: 3}
+  unusual:
+  - {fileID: 2800000, guid: 66047e23622c3b644886804e59279ec5, type: 3}
+  - {fileID: 2800000, guid: ed8757b59120d594d99acfb18305598e, type: 3}
+  - {fileID: 2800000, guid: 6d4cbae6ac4d4b34fac4d94653ea76c7, type: 3}
+  - {fileID: 2800000, guid: 7a67ff35648f24244b7942903e66b12b, type: 3}
+  embarrassing:
+  - {fileID: 2800000, guid: 081d6a8bb213216468f582fa3a7b5783, type: 3}
+  - {fileID: 2800000, guid: 7b185cd62327db1498647f7e29a3e7df, type: 3}
+  - {fileID: 2800000, guid: ccce9c0756bcf1e459de47a0cacb88c7, type: 3}
