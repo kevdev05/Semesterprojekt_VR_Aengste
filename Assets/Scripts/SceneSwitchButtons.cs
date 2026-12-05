@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Scene buttons in the therapist window (Szene 1 / Szene 2 / Eingewöhnungsraum).
+/// Scene button(s) in the therapist window. From Szene 1 and Szene 2 the therapist can only go to the Eingewöhnungsraum;
+/// the patient chooses the next scene there by walking through one of its doors.
 /// The PC (host) switches the scene for PC and headset together, the same way as the door
 /// in the Eingewöhnungsraum. A button only works if its scene is in the build list
 /// (File > Build Profiles > Scene List) and it is not the scene that is open right now.

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// The therapist's window on the PC screen (never visible in the headset).
 ///  - Slider "Verhalten des Publikums": neutral / gemischt / ablehnend = audience stage Niedrig / Mittel / Hoch.
-///  - Slider "Peinlichkeit der Gegenstände": niedrig / mittel / hoch, and the button "Bild zeigen"
+///  - Slider "Peinlichkeit der Gegenstände": niedrig / mittel / hoch, and the button "Gegenstand einblenden"
 ///    shows a random image of that level on the TV for a few seconds.
 ///  - Status: is the headset connected?
 /// </summary>
@@ -71,7 +71,7 @@ public class TherapistWindow : MonoBehaviour
             float left = tv.SecondsLeft;
             if (showImageButton != null) showImageButton.interactable = tv.CanShowImage;
             if (imageInfo != null)
-                imageInfo.text = left > 0f ? $"Bild wird gezeigt: noch {Mathf.CeilToInt(left)} s" : "Bereit";
+                imageInfo.text = left > 0f ? $"Gegenstand eingeblendet: noch {Mathf.CeilToInt(left)} s" : "Bereit";
         }
 
         if (headsetInfo != null)
