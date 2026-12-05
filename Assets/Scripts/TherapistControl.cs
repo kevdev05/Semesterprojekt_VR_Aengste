@@ -1,86 +1,110 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 
 /// <summary>
-/// Keyboard control for the therapist: choose an NPC with a number key, then press a reaction key.
-///   1-6 = select one NPC, 7 = select all, Space = random looking on/off, S = random chairs on/off,
-///   Backspace = stop everything.
-/// Reactions only work while random looking is off.
-/// New animation later: add a state + parameter to the shared Animator and one row to "Reactions" (no code needed).
+/// Controls the audience of Szene 1. Runs on the PC (host) only; animations and head turns reach the headset over the network.
+///
+/// The therapist chooses one of three stages (Niedrig / Mittel / Hoch). Every NPC has a fixed role per stage
+/// (fields "Niedrig", "Mittel", "Hoch" on each NPC). A role is never done the whole time: it alternates with
+/// looking at the patient at random times, and two NPCs never start a nod, head shake, laugh or yawn together.
+/// A stage change reaches the NPCs one after another, not all at once.
+///
+/// Random glances and random chair movements continue in the background for NPCs who look at the patient.
+///
+/// Animations: each role uses an Animator parameter (see "Parameters"). As long as NPC_Shared.controller has
+/// no state for it, only the head movement is shown. A new animation needs a state using that parameter, no code.
 /// </summary>
 public class TherapistControl : MonoBehaviour
 {
-    public enum Kind { PlayOnce, OnOff }
+    public enum Stage { Niedrig, Mittel, Hoch }
+
+    public enum Role
+    {
+        Attentive,      // looks at the patient, nods now and then
+        Whisper,        // whispers with the neighbour, looks at the patient now and then
+        TalkLoud,       // talks loudly with the neighbour, looks at the patient now and then
+        Phone,          // looks at the phone, looks up at the patient now and then
+        ArmsCrossed,    // arms crossed, shakes the head now and then
+        Laugh,          // laughs at the patient now and then
+        Yawn            // yawns now and then
+    }
 
     [Serializable]
     public class Npc
     {
-        [Tooltip("Short description shown to the therapist.")]
+        [Tooltip("Where the NPC sits (seen from the patient).")]
         public string label;
         public Animator animator;
-        [Tooltip("Mirror the head shake and thinking: shake towards the table, raise the arm on the patient's side.")]
+        [Tooltip("Mirror the head shake: shake towards the table.")]
         public bool mirrorHeadShake;
-        [Tooltip("Parameters that are already on when the scene starts.")]
+        [Tooltip("Animator Bools that are on the whole time (e.g. CrossedLegs).")]
         public string[] startOn = new string[0];
-        [Tooltip("Parameters this NPC must not use (e.g. Typing without a laptop).")]
-        public string[] notAllowed = new string[0];
 
-        [NonSerialized] public readonly HashSet<string> on = new HashSet<string>(); // what should be on
+        [Header("Role per stage")]
+        public Role niedrig = Role.Attentive;
+        public Role mittel = Role.Attentive;
+        public Role hoch = Role.Attentive;
+
         [NonSerialized] public HeadLookAt headLook;
         [NonSerialized] public ChairSwivel chair;
-        [NonSerialized] public float nextGlance, glanceEnd; // times for random looking
-        [NonSerialized] public float nextChair;             // time of the next chair move
-        [NonSerialized] public float chairRate;             // slider value the next move was planned with
-        [NonSerialized] public bool busy;                   // a therapist's animation is running
-        [NonSerialized] public int armFitLayer;             // additive correction layer (always on)
+        [NonSerialized] public NetworkAnimator netAnimator;
+        [NonSerialized] public int armFitLayer;              // additive correction layer (always on)
+        [NonSerialized] public bool hasRole;                 // false until the first role is applied
+        [NonSerialized] public Role role;                    // role being played right now
+        [NonSerialized] public Npc partner;                  // Whisper/TalkLoud: the neighbour
+        [NonSerialized] public bool acting;                  // Whisper/TalkLoud/Phone: true = doing it, false = looking at the patient
+        [NonSerialized] public bool partnerActing;           // what the partner (pair leader) wants this NPC to do next
+        [NonSerialized] public float nextSwitch;             // time to switch between acting and looking at the patient
+        [NonSerialized] public float nextGesture;            // time of the next nod / head shake / laugh / yawn
+        [NonSerialized] public float nextGlance, glanceEnd;  // random looking
+        [NonSerialized] public float nextChair;              // time of the next chair move
+        [NonSerialized] public float chairRate;              // slider value the next move was planned with
+        [NonSerialized] public bool busy;                    // an animation is running (chair waits)
 
         public bool Usable => animator != null && animator.isActiveAndEnabled;
-    }
 
-    [Serializable]
-    public class Reaction
-    {
-        public string label;
-        public Key key;
-        [Tooltip("Animator parameter: Trigger for Play Once, Bool for On Off.")]
-        public string parameter;
-        public Kind kind;
-        [Tooltip("Reactions with the same group cannot run together: starting one ends the other.")]
-        public string group = "";
-        [Tooltip("Cannot be started while one of these parameters is on.")]
-        public string[] blockedWhile = new string[0];
-        [Tooltip("Ends when random looking is switched on.")]
-        public bool endsWithRandom;
-        [Tooltip("The NPC looks at its laptop instead of the patient, and its chair returns to the start angle and stays still.")]
-        public bool usesLaptop;
-
-        [NonSerialized] public int hash;
+        public Role RoleIn(Stage s) => s == Stage.Niedrig ? niedrig : s == Stage.Mittel ? mittel : hoch;
     }
 
     public Npc[] npcs = new Npc[0];
-    public Reaction[] reactions = new Reaction[0];
 
-    [Header("Keys")]
-    public Key randomKey = Key.Space;
-    [Tooltip("Random chairs on/off.")]
-    public Key chairsKey = Key.S;
-    public Key stopKey = Key.Backspace;
-    [Tooltip("Shows/hides the text on the PC screen.")]
-    public Key textKey = Key.F1;
+    [Header("Stage")]
+    [Tooltip("Stage of the audience. Can be changed while playing (later with the slider in the therapist window).")]
+    public Stage stage = Stage.Niedrig;
+    [Tooltip("A stage change reaches every NPC within this many seconds, in random order.")]
+    public float changeSpread = 2.5f;
 
-    [Header("Behaviour")]
-    [Tooltip("Is random looking on when the scene starts?")]
-    public bool randomOnStart = true;
-    [Tooltip("With several NPCs selected, each one starts up to this many seconds later.")]
-    public float maxDelay = 0.6f;
-    [Tooltip("Text on the PC screen (not drawn in the headset).")]
-    public bool showText = true;
+    [Header("Now and then (seconds: shortest, longest)")]
+    public Vector2 nodEvery = new Vector2(8f, 20f);
+    public Vector2 headShakeEvery = new Vector2(7f, 16f);
+    public Vector2 laughEvery = new Vector2(6f, 14f);
+    public Vector2 yawnEvery = new Vector2(14f, 28f);
+    [Tooltip("Whispering lasts this long, then the pair looks at the patient for 'Whisper Pause'.")]
+    public Vector2 whisperFor = new Vector2(6f, 14f);
+    public Vector2 whisperPause = new Vector2(3f, 7f);
+    public Vector2 talkFor = new Vector2(8f, 16f);
+    public Vector2 talkPause = new Vector2(2f, 5f);
+    public Vector2 phoneFor = new Vector2(8f, 20f);
+    public Vector2 phonePause = new Vector2(2f, 5f);
+    [Tooltip("At least this many seconds between two nods, head shakes, laughs or yawns of different NPCs.")]
+    public float gestureGap = 1.5f;
+
+    [Header("Parameters (Animator)")]
+    public string nodTrigger = "HeadNod";
+    public string headShakeTrigger = "HeadShake";
+    public string laughTrigger = "Laugh";
+    public string yawnTrigger = "Yawn";
+    public string whisperBool = "Whisper";
+    public string talkBool = "TalkLoud";
+    public string phoneBool = "Phone";
+    public string armsCrossedBool = "ArmsCrossed";
 
     [Header("Random looking")]
+    [Tooltip("NPCs who look at the patient glance away now and then.")]
+    public bool randomGlances = true;
     [Tooltip("Seconds an NPC looks at the patient before it glances away (shortest, longest).")]
     public Vector2 lookAtPatient = new Vector2(12f, 30f);
     [Tooltip("Seconds a glance lasts (shortest, longest).")]
@@ -93,51 +117,49 @@ public class TherapistControl : MonoBehaviour
     public float minGap = 1.5f;
 
     [Header("Random chairs")]
-    [Tooltip("Do the chairs move randomly when the scene starts?")]
-    public bool chairsOnStart = true;
-    [Tooltip("How many chairs may move at the same time. (How often a chair moves: slider on each chair's Chair Swivel.)")]
+    [Tooltip("Chairs turn a little now and then. (How often: slider on each chair's Chair Swivel.)")]
+    public bool randomChairs = true;
+    [Tooltip("How many chairs may move at the same time.")]
     public int maxChairs = 1;
-    [Tooltip("After a therapist's animation, the chair waits at least this many seconds (shortest, longest).")]
+    [Tooltip("After an animation, the chair waits at least this many seconds (shortest, longest).")]
     public Vector2 chairWait = new Vector2(3f, 6f);
 
-    /// <summary>Do the chairs move randomly?</summary>
-    public bool ChairsOn { get; private set; }
+    /// <summary>Stage the NPCs are playing (or moving to) right now.</summary>
+    public Stage CurrentStage => appliedStage;
+
+    /// <summary>Called on the host whenever the stage changes.</summary>
+    public event Action<Stage> StageChanged;
 
     readonly List<HeadLookAt> heads = new List<HeadLookAt>();
+    readonly List<KeyValuePair<float, Npc>> planned = new List<KeyValuePair<float, Npc>>(); // role changes still to come
+    Stage appliedStage;
     float lastGlance = -100f;
-
-    /// <summary>Is random looking switched on?</summary>
-    public bool RandomOn { get; private set; }
-
-    const int NobodySelected = -1;
-    int selected = NobodySelected;      // index in npcs; npcs.Length = all
-    string message = "";
-    readonly GUIContent text = new GUIContent();
-    GUIStyle style;
-
-    struct Planned
-    {
-        public float time;
-        public Npc npc;
-        public Reaction trigger;        // null: apply the on/off states
-    }
-
-    readonly List<Planned> planned = new List<Planned>();
-    readonly List<KeyValuePair<Animator, int>> firedTriggers = new List<KeyValuePair<Animator, int>>();
+    float lastGesture = -100f;
+    bool initialized;
+    Transform assignedQuestHead;
 
     static readonly int MirrorHash = Animator.StringToHash("MirrorHeadShake");
     static readonly int OffsetHash = Animator.StringToHash("IdleOffset");
 
-    void Awake()
+    /// <summary>For the therapist window: 0 = Niedrig, 1 = Mittel, 2 = Hoch.</summary>
+    public void SetStage(int index) => SetStage((Stage)Mathf.Clamp(index, 0, 2));
+
+    public void SetStage(Stage s)
     {
-        useGUILayout = false;
-        foreach (var r in reactions) r.hash = Animator.StringToHash(r.parameter);
+        stage = s;
+        if (!initialized || s == appliedStage) return;
+        appliedStage = s;
+
+        // Every NPC changes at its own random moment within changeSpread seconds.
+        planned.Clear();
+        foreach (var n in npcs)
+            if (n.Usable) planned.Add(new KeyValuePair<float, Npc>(Time.time + UnityEngine.Random.Range(0f, changeSpread), n));
+
+        Debug.Log("Audience stage: " + s);
+        StageChanged?.Invoke(s);
     }
 
-    private bool initialized;
-    private Transform assignedQuestHead;
-
-    private void InitializeHost()
+    void InitializeHost()
     {
         for (int i = 0; i < npcs.Length; i++)
         {
@@ -145,41 +167,25 @@ public class TherapistControl : MonoBehaviour
             if (!n.Usable) continue;
 
             n.headLook = n.animator.GetComponent<HeadLookAt>();
-
-            if (n.headLook != null)
-                heads.Add(n.headLook);
-
-            n.nextGlance = Time.time + UnityEngine.Random.Range(2f, lookAtPatient.y);
-
+            if (n.headLook != null) heads.Add(n.headLook);
+            n.netAnimator = n.animator.GetComponent<NetworkAnimator>();
             n.chair = n.animator.GetComponentInParent<ChairSwivel>();
-
-            FirstChairMove(n);
-
             n.armFitLayer = n.animator.GetLayerIndex("ArmFit");
 
             n.animator.SetBool(MirrorHash, n.mirrorHeadShake);
             n.animator.SetFloat(OffsetHash, i / (float)npcs.Length);
+            foreach (var p in n.startOn) n.animator.SetBool(p, true);
 
-            foreach (var r in reactions)
-            {
-                if (!HasParameter(n.animator, r.hash))
-                    Debug.LogWarning(
-                        $"TherapistControl: '{n.animator.name}' has no Animator parameter '{r.parameter}'.",
-                        this
-                    );
-            }
-
-            BackToStart(n);
-            Apply(n);
+            n.nextGlance = Time.time + UnityEngine.Random.Range(2f, lookAtPatient.y);
+            FirstChairMove(n);
         }
 
-        RandomOn = randomOnStart;
-        ChairsOn = chairsOnStart;
+        appliedStage = stage;
+        foreach (var n in npcs)
+            if (n.Usable) ApplyRole(n);
 
         initialized = true;
-        RefreshText();
-
-        Debug.Log("TherapistControl initialized on host.");
+        Debug.Log("TherapistControl initialized on host. Stage: " + appliedStage);
     }
 
     void Update()
@@ -190,52 +196,217 @@ public class TherapistControl : MonoBehaviour
         if (nm == null || !nm.IsListening || !nm.IsServer)
             return;
 
-        // Initialize once the host has started.
         if (!initialized)
             InitializeHost();
 
         TryAssignQuestHead();
 
-        // A reaction that could not start at once (NPC busy) must not start later by surprise.
-        foreach (var t in firedTriggers)
-            if (t.Key != null) t.Key.ResetTrigger(t.Value);
-        firedTriggers.Clear();
+        // Stage changed in the Inspector while playing.
+        if (stage != appliedStage) SetStage(stage);
 
         for (int i = planned.Count - 1; i >= 0; i--)
         {
-            var p = planned[i];
-            if (Time.time < p.time) continue;
+            if (Time.time < planned[i].Key) continue;
+            var n = planned[i].Value;
             planned.RemoveAt(i);
-            if (p.trigger == null) Apply(p.npc); else Fire(p.npc, p.trigger);
+            ApplyRole(n);
         }
 
-        if (assignedQuestHead != null)
-            UpdateGlances();
+        foreach (var n in npcs)
+            if (n.Usable && n.hasRole) UpdateRole(n);
 
+        UpdateGlances();
         UpdateChairs();
-
-        var kb = Keyboard.current;
-        if (kb == null) return;
-
-        for (int i = 0; i <= npcs.Length && i < 9; i++)
-            if (kb[Key.Digit1 + i].wasPressedThisFrame || kb[Key.Numpad1 + i].wasPressedThisFrame)
-                Select(i);
-
-        if (kb[randomKey].wasPressedThisFrame) SetRandom(!RandomOn);
-        if (kb[chairsKey].wasPressedThisFrame) SetChairs(!ChairsOn);
-        if (kb[stopKey].wasPressedThisFrame) StopAll();
-        if (kb[textKey].wasPressedThisFrame) showText = !showText;
-
-        foreach (var r in reactions)
-            if (r.key != Key.None && kb[r.key].wasPressedThisFrame) React(r);
     }
 
-    /// <summary>Random looking: every NPC glances away now and then, but only a few at the same time.</summary>
+    // ------------------------------------------------ roles
+
+    /// <summary>Starts the NPC's role for the current stage.</summary>
+    void ApplyRole(Npc n)
+    {
+        Role r = n.RoleIn(appliedStage);
+        n.role = r;
+        n.hasRole = true;
+
+        SetBool(n, whisperBool, false);
+        SetBool(n, talkBool, false);
+        SetBool(n, phoneBool, r == Role.Phone);
+        SetBool(n, armsCrossedBool, r == Role.ArmsCrossed);
+
+        n.partner = r == Role.Whisper || r == Role.TalkLoud ? FindPartner(n, r) : null;
+
+        if (r == Role.Whisper || r == Role.TalkLoud || r == Role.Phone)
+        {
+            SetActing(n, true);
+            // In a pair only the leader decides when to pause; the partner follows.
+            n.nextSwitch = IsLeader(n) ? Time.time + RandomIn(ActFor(n)) : float.MaxValue;
+        }
+        else
+        {
+            n.acting = false;
+            if (n.headLook != null) n.headLook.LookAtPatient();
+        }
+
+        // First gesture somewhere within the normal interval, so the NPCs don't start together.
+        n.nextGesture = Time.time + RandomIn(GestureEvery(r)) * UnityEngine.Random.Range(0.3f, 1f);
+        n.nextGlance = Time.time + RandomIn(lookAtPatient) * 0.5f;
+    }
+
+    void UpdateRole(Npc n)
+    {
+        // Whisper / talk / phone: switch between doing it and looking at the patient.
+        if ((n.role == Role.Whisper || n.role == Role.TalkLoud || n.role == Role.Phone) && Time.time >= n.nextSwitch)
+        {
+            if (IsLeader(n))
+            {
+                SetActing(n, !n.acting);
+                n.nextSwitch = Time.time + RandomIn(n.acting ? ActFor(n) : ActPause(n));
+                var p = n.partner;
+                if (p != null && p.role == n.role)
+                {
+                    p.partnerActing = n.acting;
+                    p.nextSwitch = Time.time + UnityEngine.Random.Range(0.2f, 1f); // not exactly together
+                }
+            }
+            else
+            {
+                SetActing(n, n.partnerActing);
+                n.nextSwitch = float.MaxValue;
+            }
+        }
+
+        // Nod / head shake / laugh / yawn now and then, never two NPCs at the same moment.
+        string trigger = GestureTrigger(n.role);
+        if (trigger == null || Time.time < n.nextGesture) return;
+        bool headFree = n.headLook == null || !n.headLook.IsGlancing;
+        if (!headFree || Time.time < lastGesture + gestureGap)
+        {
+            n.nextGesture = Time.time + UnityEngine.Random.Range(0.5f, 2f); // try again a bit later
+            return;
+        }
+        Fire(n, trigger);
+        lastGesture = Time.time;
+        n.nextGesture = Time.time + RandomIn(GestureEvery(n.role));
+        n.nextGlance = Mathf.Max(n.nextGlance, Time.time + 3f);
+    }
+
+    void SetActing(Npc n, bool on)
+    {
+        n.acting = on;
+        var h = n.headLook;
+        switch (n.role)
+        {
+            case Role.Whisper:
+            case Role.TalkLoud:
+                SetBool(n, n.role == Role.Whisper ? whisperBool : talkBool, on);
+                if (h != null)
+                {
+                    if (on && n.partner != null && n.partner.headLook != null) h.LookAtPerson(n.partner.headLook);
+                    else h.LookAtPatient();
+                }
+                break;
+            case Role.Phone:
+                if (h != null)
+                {
+                    if (on) h.LookDown(); else h.LookAtPatient();
+                }
+                break;
+        }
+    }
+
+    /// <summary>The nearest other NPC with the same role in this stage.</summary>
+    Npc FindPartner(Npc n, Role r)
+    {
+        Npc best = null;
+        float bestDistance = float.MaxValue;
+        foreach (var o in npcs)
+        {
+            if (o == n || !o.Usable || o.RoleIn(appliedStage) != r) continue;
+            float d = Vector3.Distance(o.animator.transform.position, n.animator.transform.position);
+            if (d < bestDistance) { bestDistance = d; best = o; }
+        }
+        return best;
+    }
+
+    /// <summary>The first NPC of a pair (in the list) decides when the pair pauses. Without a pair: always the leader.</summary>
+    bool IsLeader(Npc n) => n.partner == null || Array.IndexOf(npcs, n) < Array.IndexOf(npcs, n.partner);
+
+    Vector2 ActFor(Npc n) => n.role == Role.Whisper ? whisperFor : n.role == Role.TalkLoud ? talkFor : phoneFor;
+    Vector2 ActPause(Npc n) => n.role == Role.Whisper ? whisperPause : n.role == Role.TalkLoud ? talkPause : phonePause;
+
+    string GestureTrigger(Role r)
+    {
+        switch (r)
+        {
+            case Role.Attentive: return nodTrigger;
+            case Role.ArmsCrossed: return headShakeTrigger;
+            case Role.Laugh: return laughTrigger;
+            case Role.Yawn: return yawnTrigger;
+            default: return null;
+        }
+    }
+
+    Vector2 GestureEvery(Role r)
+    {
+        switch (r)
+        {
+            case Role.ArmsCrossed: return headShakeEvery;
+            case Role.Laugh: return laughEvery;
+            case Role.Yawn: return yawnEvery;
+            default: return nodEvery;
+        }
+    }
+
+    /// <summary>NPCs who mainly look at the patient may glance away now and then.</summary>
+    static bool MayGlance(Npc n) => n.role == Role.Attentive || n.role == Role.ArmsCrossed || n.role == Role.Yawn;
+
+    // ------------------------------------------------ animator
+
+    static void SetBool(Npc n, string parameter, bool on)
+    {
+        if (!string.IsNullOrEmpty(parameter) && HasParameter(n.animator, parameter))
+            n.animator.SetBool(parameter, on);
+    }
+
+    /// <summary>Plays a trigger on the host and on the headset.</summary>
+    static void Fire(Npc n, string trigger)
+    {
+        if (!HasParameter(n.animator, trigger)) return;
+        if (n.netAnimator != null && n.netAnimator.IsSpawned) n.netAnimator.SetTrigger(trigger);
+        else n.animator.SetTrigger(trigger);
+    }
+
+    static bool HasParameter(Animator a, string name)
+    {
+        foreach (var p in a.parameters)
+            if (p.name == name) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Is an animation playing? True while any layer above the base plays a clip or the sitting pose changes.
+    /// Additive correction layers are always on and don't count.
+    /// </summary>
+    static bool IsAnimating(Npc n)
+    {
+        var a = n.animator;
+        if (a.IsInTransition(0)) return true;
+        for (int i = 1; i < a.layerCount; i++)
+        {
+            if (i == n.armFitLayer) continue;
+            if (a.GetCurrentAnimatorClipInfoCount(i) > 0 || a.IsInTransition(i)) return true;
+        }
+        return false;
+    }
+
+    // ------------------------------------------------ random looking
+
+    /// <summary>Random looking: NPCs who look at the patient glance away now and then, but only a few at the same time.</summary>
     void UpdateGlances()
     {
         int away = 0;
         foreach (var n in npcs)
-            if (n.headLook != null && n.headLook.IsGlancing && !n.headLook.AtLaptop) away++;
+            if (n.headLook != null && n.headLook.IsGlancing) away++;
 
         foreach (var n in npcs)
         {
@@ -245,25 +416,26 @@ public class TherapistControl : MonoBehaviour
             if (h.IsGlancing)
             {
                 if (Time.time < n.glanceEnd) continue;
-                h.EndGlance(RandomOn ? 0f : 1.5f);
+                h.EndGlance(0f);
                 n.nextGlance = Time.time + RandomIn(lookAtPatient);
                 continue;
             }
 
-            if (!RandomOn || Time.time < n.nextGlance) continue;
-            bool tooMany = !h.AtLaptop && away >= maxAway;
-            if (tooMany || Time.time < lastGlance + minGap || !h.StartGlance(heads, maxTurn))
+            if (!randomGlances || !MayGlance(n) || !h.LooksAtPatient || Time.time < n.nextGlance) continue;
+            if (away >= maxAway || Time.time < lastGlance + minGap || !h.StartGlance(heads, maxTurn))
             {
                 n.nextGlance = Time.time + UnityEngine.Random.Range(0.5f, 2f); // try again a bit later
                 continue;
             }
             n.glanceEnd = Time.time + h.TurnDuration + RandomIn(lookAway);
             lastGlance = Time.time;
-            if (!h.AtLaptop) away++;
+            away++;
         }
     }
 
-    /// <summary>Random chairs: a chair turns a little now and then, but never during a therapist's animation.</summary>
+    // ------------------------------------------------ random chairs
+
+    /// <summary>Random chairs: a chair turns a little now and then, but never during an animation.</summary>
     void UpdateChairs()
     {
         int moving = 0;
@@ -275,11 +447,9 @@ public class TherapistControl : MonoBehaviour
             if (n.chair == null || !n.Usable) continue;
             if (n.chairRate != n.chair.movesPerMinute) FirstChairMove(n);   // slider changed while playing
 
-            bool typing = n.headLook != null && n.headLook.AtLaptop;
-            if (typing || IsAnimating(n))
+            if (IsAnimating(n))
             {
-                if (typing) n.chair.ReturnToStart();
-                else if (!n.busy) n.chair.Stop();
+                if (!n.busy) n.chair.Stop();
                 n.busy = true;
                 continue;
             }
@@ -289,7 +459,12 @@ public class TherapistControl : MonoBehaviour
                 n.nextChair = Mathf.Max(n.nextChair, Time.time + RandomIn(chairWait));
             }
 
-            if (!ChairsOn || Time.time < n.nextChair) continue;
+            if (!randomChairs)
+            {
+                if (n.chair.IsMoving) n.chair.Stop();
+                continue;
+            }
+            if (Time.time < n.nextChair) continue;
             if (moving >= maxChairs)
             {
                 n.nextChair = Time.time + UnityEngine.Random.Range(1f, 5f); // try again a bit later
@@ -309,238 +484,12 @@ public class TherapistControl : MonoBehaviour
         n.nextChair = Time.time + 2f + n.chair.RandomInterval() * UnityEngine.Random.Range(0.1f, 0.8f);
     }
 
-    /// <summary>
-    /// Is a reaction playing? True while any layer above the base plays a clip or the sitting pose changes
-    /// (crossed legs count only while changing). Additive correction layers are always on and don't count.
-    /// </summary>
-    static bool IsAnimating(Npc n)
-    {
-        var a = n.animator;
-        if (a.IsInTransition(0)) return true;
-        for (int i = 1; i < a.layerCount; i++)
-        {
-            if (i == n.armFitLayer) continue;
-            if (a.GetCurrentAnimatorClipInfoCount(i) > 0 || a.IsInTransition(i)) return true;
-        }
-        return false;
-    }
-
-    /// <summary>Random chairs on/off. Off: moving chairs slow down and stay where they are.</summary>
-    public void SetChairs(bool on)
-    {
-        ChairsOn = on;
-        foreach (var n in npcs)
-        {
-            if (n.chair == null) continue;
-            if (on) FirstChairMove(n);
-            else if (!n.busy) n.chair.Stop();
-        }
-        Say("");
-    }
-
     static float RandomIn(Vector2 range) => UnityEngine.Random.Range(range.x, range.y);
 
-    /// <summary>0 = first NPC; the number of NPCs = all of them.</summary>
-    public void Select(int index)
-    {
-        selected = index;
-        Say("");
-    }
+    // ------------------------------------------------ headset
 
-    public void SetRandom(bool on)
-    {
-        RandomOn = on;
-        if (on)
-        {
-            planned.RemoveAll(p => p.trigger != null);
-            foreach (var n in npcs)
-            {
-                foreach (var r in reactions)
-                    if (r.endsWithRandom) n.on.Remove(r.parameter);
-                Plan(n, null, true);
-                n.nextGlance = Time.time + UnityEngine.Random.Range(2f, lookAtPatient.y);
-            }
-        }
-        else
-        {
-            foreach (var n in npcs) // all heads slowly back, not exactly together
-                n.glanceEnd = Mathf.Min(n.glanceEnd, Time.time + UnityEngine.Random.Range(0f, maxDelay));
-        }
-        Say("");
-    }
-
-    /// <summary>Everybody back to how they sat at the start.</summary>
-    public void StopAll()
-    {
-        planned.Clear();
-        foreach (var n in npcs)
-        {
-            BackToStart(n);
-            Plan(n, null, true);
-        }
-        Say("Stopped.");
-    }
-
-    void React(Reaction r)
-    {
-        if (RandomOn) { Say($"Random looking is ON: press {randomKey} first."); return; }
-        if (selected == NobodySelected) { Say("Choose an NPC first (number key)."); return; }
-
-        var list = new List<Npc>();
-        bool turnOn = false;
-        string reason = "";
-        for (int i = 0; i < npcs.Length; i++)
-        {
-            if (selected != npcs.Length && selected != i) continue;
-            var n = npcs[i];
-            if (!n.Usable) continue;
-            if (Array.IndexOf(n.notAllowed, r.parameter) >= 0)
-            {
-                reason = $"{r.label}: not available for {i + 1}.";
-                continue;
-            }
-            bool isOn = n.on.Contains(r.parameter);
-            string block = isOn ? null : Array.Find(r.blockedWhile, n.on.Contains);
-            if (block != null)
-            {
-                reason = $"{r.label}: not possible for {i + 1} during {LabelOf(block)}.";
-                continue;
-            }
-            list.Add(n);
-            if (!isOn) turnOn = true;
-        }
-        if (list.Count == 0) { Say(reason); return; }
-
-        foreach (var n in list)
-        {
-            if (r.kind == Kind.OnOff)
-            {
-                if (turnOn) TurnOn(n, r); else n.on.Remove(r.parameter);
-                Plan(n, null, list.Count > 1);
-            }
-            else Plan(n, r, list.Count > 1);
-        }
-        Say(r.kind == Kind.OnOff ? r.label + (turnOn ? " on" : " off") : r.label);
-    }
-
-    void TurnOn(Npc n, Reaction r)
-    {
-        if (r.group != "")
-            foreach (var other in reactions)
-                if (other != r && other.group == r.group) n.on.Remove(other.parameter);
-        n.on.Add(r.parameter);
-    }
-
-    static void BackToStart(Npc n)
-    {
-        n.on.Clear();
-        foreach (var p in n.startOn) n.on.Add(p);
-    }
-
-    void Plan(Npc n, Reaction trigger, bool delayed)
-    {
-        if (!n.Usable) return;
-        planned.Add(new Planned
-        {
-            time = Time.time + (delayed ? UnityEngine.Random.Range(0f, maxDelay) : 0f),
-            npc = n,
-            trigger = trigger
-        });
-    }
-
-    void Apply(Npc n)
-    {
-        if (!n.Usable) return;
-        bool laptop = false;
-        foreach (var r in reactions)
-        {
-            if (r.kind != Kind.OnOff) continue;
-            bool on = n.on.Contains(r.parameter);
-            n.animator.SetBool(r.hash, on);
-            if (on && r.usesLaptop) laptop = true;
-        }
-        if (n.headLook != null) n.headLook.LookAtLaptop(laptop);
-    }
-
-    void Fire(Npc n, Reaction r)
-    {
-        if (!n.Usable) return;
-        n.animator.SetTrigger(r.hash);
-        firedTriggers.Add(new KeyValuePair<Animator, int>(n.animator, r.hash));
-    }
-
-    string LabelOf(string parameter)
-    {
-        foreach (var r in reactions)
-            if (r.parameter == parameter) return r.label;
-        return parameter;
-    }
-
-    static bool HasParameter(Animator a, int hash)
-    {
-        foreach (var p in a.parameters)
-            if (p.nameHash == hash) return true;
-        return false;
-    }
-
-    // ------------------------------------------------ text on the PC screen
-
-    void Say(string what)
-    {
-        message = what;
-        RefreshText();
-    }
-
-    void RefreshText()
-    {
-        var sb = new StringBuilder();
-        sb.Append("Random looking: ").AppendLine(RandomOn ? $"ON  ({randomKey} = off)" : $"OFF  ({randomKey} = on)");
-        sb.Append("Random chairs: ").AppendLine(ChairsOn ? $"ON  ({chairsKey} = off)" : $"OFF  ({chairsKey} = on)");
-        for (int i = 0; i < npcs.Length; i++)
-        {
-            bool sel = selected == i || selected == npcs.Length;
-            sb.Append(sel ? "> " : "   ").Append(i + 1).Append("  ").Append(npcs[i].label);
-            string separator = "   [";
-            foreach (var r in reactions)
-                if (npcs[i].on.Contains(r.parameter))
-                {
-                    sb.Append(separator).Append(r.label);
-                    separator = ", ";
-                }
-            if (separator == ", ") sb.Append(']');
-            sb.AppendLine();
-        }
-        sb.Append(selected == npcs.Length ? "> " : "   ").Append(npcs.Length + 1).AppendLine("  ALL");
-        for (int i = 0; i < reactions.Length; i++)
-            sb.Append(reactions[i].key).Append(" = ").Append(reactions[i].label).Append(i % 3 == 2 ? "\n" : "    ");
-        sb.AppendLine().Append(stopKey).Append(" = stop everything    ").Append(textKey).Append(" = hide text");
-        if (message != "") sb.AppendLine().Append(message);
-        text.text = sb.ToString();
-    }
-
-    void OnGUI()
-    {
-        if (!showText || Event.current.type != EventType.Repaint) return;
-        if (style == null)
-        {
-            style = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.UpperLeft,
-                wordWrap = true,
-                padding = new RectOffset(10, 10, 8, 8)
-            };
-            style.normal.textColor = Color.white;
-        }
-        style.fontSize = Mathf.Max(12, Screen.height / 60);
-        float width = Mathf.Min(Screen.width * 0.4f, style.fontSize * 30f);
-        var area = new Rect(10f, 10f, width, style.CalcHeight(text, width));
-        GUI.color = new Color(0f, 0f, 0f, 0.8f);
-        GUI.DrawTexture(area, Texture2D.whiteTexture);
-        GUI.color = Color.white;
-        GUI.Label(area, text, style);
-    }
-
-    private void TryAssignQuestHead()
+    /// <summary>Once the headset has joined, the NPCs look at the patient's real head.</summary>
+    void TryAssignQuestHead()
     {
         if (assignedQuestHead != null) return;
 
@@ -564,13 +513,10 @@ public class TherapistControl : MonoBehaviour
             assignedQuestHead = avatar.Head;
 
             foreach (var n in npcs)
-            {
                 if (n.headLook != null)
                     n.headLook.SetTarget(assignedQuestHead);
-            }
 
             Debug.Log("TherapistControl: Quest headset found. NPC head targets assigned.");
-
             return;
         }
     }

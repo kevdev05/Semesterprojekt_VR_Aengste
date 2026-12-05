@@ -550,6 +550,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 0}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!114 &34318091
@@ -2627,6 +2628,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 0}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!4 &400821602 stripped
@@ -2762,6 +2764,30 @@ MonoBehaviour:
       NameHash: 822357063
       Synchronize: 1
       ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!1 &403844514
 GameObject:
@@ -2884,6 +2910,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 746468236}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!114 &404674570
@@ -3014,6 +3041,30 @@ MonoBehaviour:
       NameHash: 822357063
       Synchronize: 1
       ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!1001 &406616391
 PrefabInstance:
@@ -9108,6 +9159,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 0}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!114 &1281680292
@@ -9395,6 +9447,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 0}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!4 &1322257945 stripped
@@ -9530,6 +9583,30 @@ MonoBehaviour:
       NameHash: 822357063
       Synchronize: 1
       ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!4 &1323981349 stripped
 Transform:
@@ -9838,6 +9915,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 1288003655}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!114 &1376963121
@@ -9968,6 +10046,30 @@ MonoBehaviour:
       NameHash: 822357063
       Synchronize: 1
       ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!1 &1390411407
 GameObject:
@@ -12419,123 +12521,77 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TherapistControl
   npcs:
-  - label: black sweater (right, middle)
+  - label: NPC_1 - Front row, left
     animator: {fileID: 1322257951}
     mirrorHeadShake: 1
     startOn: []
-    notAllowed:
-    - Typing
-  - label: black jacket (left, front)
+    niedrig: 0
+    mittel: 4
+    hoch: 4
+  - label: NPC_2 - Back row, right
     animator: {fileID: 1821634854}
     mirrorHeadShake: 0
     startOn: []
-    notAllowed:
-    - Typing
-  - label: grey beard (right, front)
+    niedrig: 0
+    mittel: 3
+    hoch: 6
+  - label: NPC_3 - Front row, middle
     animator: {fileID: 1376963124}
     mirrorHeadShake: 1
     startOn: []
-    notAllowed: []
-  - label: purple top (left, back)
+    niedrig: 0
+    mittel: 0
+    hoch: 5
+  - label: NPC_4 - Front row, right
     animator: {fileID: 400821604}
     mirrorHeadShake: 0
     startOn: []
-    notAllowed:
-    - Typing
-    - CrossedLegs
-  - label: white T-shirt (right, back)
+    niedrig: 0
+    mittel: 3
+    hoch: 4
+  - label: NPC_5 - Back row, middle
     animator: {fileID: 2034639550}
     mirrorHeadShake: 1
     startOn:
     - CrossedLegs
-    notAllowed:
-    - Typing
-  - label: grey hoodie (left, middle)
+    niedrig: 1
+    mittel: 1
+    hoch: 2
+  - label: NPC_6 - Back row, left
     animator: {fileID: 404674571}
     mirrorHeadShake: 0
     startOn: []
-    notAllowed: []
-  reactions:
-  - label: Nod
-    key: 28
-    parameter: HeadNod
-    kind: 0
-    group: 
-    blockedWhile: []
-    endsWithRandom: 0
-    usesLaptop: 0
-  - label: Head shake
-    key: 22
-    parameter: HeadShake
-    kind: 0
-    group: 
-    blockedWhile: []
-    endsWithRandom: 0
-    usesLaptop: 0
-  - label: Fidget feet
-    key: 20
-    parameter: FidgetFeet
-    kind: 0
-    group: 
-    blockedWhile:
-    - CrossedLegs
-    - Typing
-    endsWithRandom: 0
-    usesLaptop: 0
-  - label: Clap
-    key: 17
-    parameter: Clap
-    kind: 1
-    group: Arms
-    blockedWhile: []
-    endsWithRandom: 1
-    usesLaptop: 0
-  - label: Rub arm
-    key: 32
-    parameter: RubbingArm
-    kind: 1
-    group: Arms
-    blockedWhile: []
-    endsWithRandom: 1
-    usesLaptop: 0
-  - label: Thinking
-    key: 25
-    parameter: Thinking
-    kind: 1
-    group: Arms
-    blockedWhile: []
-    endsWithRandom: 1
-    usesLaptop: 0
-  - label: Crossed legs
-    key: 26
-    parameter: CrossedLegs
-    kind: 1
-    group: 
-    blockedWhile:
-    - Typing
-    endsWithRandom: 0
-    usesLaptop: 0
-  - label: Typing
-    key: 34
-    parameter: Typing
-    kind: 1
-    group: Arms
-    blockedWhile: []
-    endsWithRandom: 0
-    usesLaptop: 1
-  randomKey: 1
-  chairsKey: 33
-  stopKey: 65
-  textKey: 94
-  randomOnStart: 1
-  maxDelay: 0.6
-  showText: 1
+    niedrig: 1
+    mittel: 1
+    hoch: 2
+  stage: 0
+  changeSpread: 2.5
+  nodEvery: {x: 8, y: 20}
+  headShakeEvery: {x: 7, y: 16}
+  laughEvery: {x: 6, y: 14}
+  yawnEvery: {x: 14, y: 28}
+  whisperFor: {x: 6, y: 14}
+  whisperPause: {x: 3, y: 7}
+  talkFor: {x: 8, y: 16}
+  talkPause: {x: 2, y: 5}
+  phoneFor: {x: 8, y: 20}
+  phonePause: {x: 2, y: 5}
+  gestureGap: 1.5
+  nodTrigger: HeadNod
+  headShakeTrigger: HeadShake
+  laughTrigger: Laugh
+  yawnTrigger: Yawn
+  whisperBool: Whisper
+  talkBool: TalkLoud
+  phoneBool: Phone
+  armsCrossedBool: ArmsCrossed
+  randomGlances: 1
   lookAtPatient: {x: 12, y: 30}
   lookAway: {x: 1.5, y: 4}
   maxTurn: 55
   maxAway: 2
   minGap: 1.5
-  chairsOnStart: 1
+  randomChairs: 1
   maxChairs: 1
   chairWait: {x: 3, y: 6}
 --- !u!4 &1721701557
@@ -13193,6 +13249,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 0}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!4 &1821634852 stripped
@@ -13328,6 +13385,30 @@ MonoBehaviour:
       NameHash: 822357063
       Synchronize: 1
       ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!1 &1838438740
 GameObject:
@@ -14658,6 +14739,7 @@ MonoBehaviour:
   fallbackEyeOffset: {x: 0.09, y: 0.09}
   laptop: {fileID: 0}
   turnTime: 1.5
+  downOffset: {x: 0.35, y: 0.55}
   gestureTag: HeadGesture
   gestureStrength: 1
 --- !u!4 &2034639547 stripped
@@ -14793,6 +14875,30 @@ MonoBehaviour:
       NameHash: 822357063
       Synchronize: 1
       ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
   AnimatorParametersExpanded: 0
 --- !u!1 &2035489269
 GameObject:

@@ -29,6 +29,10 @@ public class HeadLookAt : NetworkBehaviour
     [Tooltip("Seconds to turn the head to the laptop and back. (Random glances have their own, calm speed.)")]
     public float turnTime = 1.5f;
 
+    [Header("Looking down (e.g. at a phone)")]
+    [Tooltip("Where the NPC looks when looking down: metres in front of and below its eyes.")]
+    public Vector2 downOffset = new Vector2(0.35f, 0.55f);
+
     [Header("Head gestures (nod, head shake)")]
     [Tooltip("Animator states with this Tag keep their head movement: it is added on top of looking at the target. " +
              "All other states behave as before.")]
@@ -51,7 +55,7 @@ public class HeadLookAt : NetworkBehaviour
     float yaw, pitch;            // current (smoothed) offset in degrees
 
     // Turning from one target to another: the direction is blended with a soft start and stop.
-    enum Look { Patient, Laptop, Person, Point }
+    enum Look { Patient, Laptop, Person, Point, Down }
     Look look = Look.Patient;
     HeadLookAt person;                     // Look.Person: another NPC
     Vector3 point;                         // Look.Point: a place in the room
@@ -69,6 +73,9 @@ public class HeadLookAt : NetworkBehaviour
 
     /// <summary>Is the NPC glancing somewhere else for a moment?</summary>
     public bool IsGlancing { get; private set; }
+
+    /// <summary>Is the NPC looking at the patient right now (not at a person, down or aside)?</summary>
+    public bool LooksAtPatient => look == Look.Patient && !IsGlancing;
 
     /// <summary>Seconds the current head turn takes.</summary>
     public float TurnDuration => turnDuration;
@@ -101,6 +108,35 @@ public class HeadLookAt : NetworkBehaviour
         AtLaptop = on;
         IsGlancing = false;
         TurnTo(on ? Look.Laptop : Look.Patient, turnTime);
+    }
+
+    /// <summary>Keep looking at another NPC (e.g. while whispering) until something else is chosen.</summary>
+    public void LookAtPerson(HeadLookAt other)
+    {
+        if (other == null || other == this) return;
+        if (look == Look.Person && person == other && !IsGlancing) return;
+        IsGlancing = false;
+        AtLaptop = false;
+        person = other;
+        TurnTo(Look.Person, Random.Range(0.9f, 1.3f));
+    }
+
+    /// <summary>Keep looking down into the lap (e.g. at a phone) until something else is chosen.</summary>
+    public void LookDown()
+    {
+        if (look == Look.Down && !IsGlancing) return;
+        IsGlancing = false;
+        AtLaptop = false;
+        TurnTo(Look.Down, Random.Range(0.8f, 1.2f));
+    }
+
+    /// <summary>Look at the patient again (ends looking at a person, down, aside or at the laptop).</summary>
+    public void LookAtPatient()
+    {
+        if (look == Look.Patient && !IsGlancing) return;
+        IsGlancing = false;
+        AtLaptop = false;
+        TurnTo(Look.Patient, Random.Range(0.9f, 1.3f));
     }
 
     /// <summary>
@@ -198,6 +234,7 @@ public class HeadLookAt : NetworkBehaviour
             case Look.Laptop: return laptop.position;
             case Look.Person: return person.EyePosition();
             case Look.Point: return point;
+            case Look.Down: return EyePosition() + body.forward * downOffset.x - body.up * downOffset.y;
             default: return target.position;
         }
     }
