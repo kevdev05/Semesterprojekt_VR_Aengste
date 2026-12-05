@@ -45,7 +45,7 @@ public class NetworkBootstrap : MonoBehaviour
 
     [Header("Avatar / Status")]
     [SerializeField] private NetworkObject vrAvatarPrefab;
-    [Tooltip("Optional: a world-space TMP text, so the headset can show its status (OnGUI is not visible in VR).")]
+    [Tooltip("Optional: a TMP text that shows the connection status (e.g. a world-space text in the headset). The status is always written to the Console.")]
     [SerializeField] private TMP_Text statusText;
 
     private bool isHost;
@@ -240,14 +240,6 @@ public class NetworkBootstrap : MonoBehaviour
         status = text;
         if (statusText != null) statusText.text = text;
         Debug.Log(text);
-    }
-
-    // On-screen status for the PC (not visible inside the headset).
-    private void OnGUI()
-    {
-        // Only needed when there is no status text in a window (e.g. the therapist window shows it).
-        if (statusText != null && statusText.isActiveAndEnabled) return;
-        GUI.Label(new Rect(10, 10, 1000, 30), status);
     }
 
     private static string GetLocalIps()

@@ -49,6 +49,7 @@ public class TherapistControl : MonoBehaviour
         public Role hoch = Role.Attentive;
 
         [NonSerialized] public HeadLookAt headLook;
+        [NonSerialized] public Transform defaultTarget;      // look target set in the scene (used while no headset is connected)
         [NonSerialized] public ChairSwivel chair;
         [NonSerialized] public NetworkAnimator netAnimator;
         [NonSerialized] public int armFitLayer;              // additive correction layer (always on)
@@ -137,6 +138,7 @@ public class TherapistControl : MonoBehaviour
     float lastGesture = -100f;
     bool initialized;
     Transform assignedQuestHead;
+    bool questHeadAssigned;
 
     static readonly int MirrorHash = Animator.StringToHash("MirrorHeadShake");
     static readonly int OffsetHash = Animator.StringToHash("IdleOffset");
@@ -167,7 +169,7 @@ public class TherapistControl : MonoBehaviour
             if (!n.Usable) continue;
 
             n.headLook = n.animator.GetComponent<HeadLookAt>();
-            if (n.headLook != null) heads.Add(n.headLook);
+            if (n.headLook != null) { heads.Add(n.headLook); n.defaultTarget = n.headLook.target; }
             n.netAnimator = n.animator.GetComponent<NetworkAnimator>();
             n.chair = n.animator.GetComponentInParent<ChairSwivel>();
             n.armFitLayer = n.animator.GetLayerIndex("ArmFit");
@@ -491,6 +493,16 @@ public class TherapistControl : MonoBehaviour
     /// <summary>Once the headset has joined, the NPCs look at the patient's real head.</summary>
     void TryAssignQuestHead()
     {
+        // The headset left: its avatar head is destroyed, so look at the scene's default target again.
+        if (questHeadAssigned && assignedQuestHead == null)
+        {
+            questHeadAssigned = false;
+            foreach (var n in npcs)
+                if (n.headLook != null)
+                    n.headLook.SetTarget(n.defaultTarget);
+            Debug.Log("TherapistControl: Quest headset left. NPCs look at the default target again.");
+        }
+
         if (assignedQuestHead != null) return;
 
         var nm = NetworkManager.Singleton;
@@ -511,6 +523,7 @@ public class TherapistControl : MonoBehaviour
                 continue;
 
             assignedQuestHead = avatar.Head;
+            questHeadAssigned = true;
 
             foreach (var n in npcs)
                 if (n.headLook != null)
