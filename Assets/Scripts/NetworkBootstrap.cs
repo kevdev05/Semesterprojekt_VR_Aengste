@@ -61,6 +61,21 @@ public class NetworkBootstrap : MonoBehaviour
             return;
         }
 
+        // After a scene switch the NetworkManager of the first scene is still running.
+        // This scene's copy is not needed: hand over the status text and remove the copy,
+        // so no second session is started.
+        if (nm.gameObject != gameObject)
+        {
+            NetworkBootstrap running = nm.GetComponent<NetworkBootstrap>();
+            if (running != null && statusText != null)
+            {
+                running.statusText = statusText;
+                statusText.text = running.status;
+            }
+            Destroy(gameObject);
+            return;
+        }
+
         isHost = role == Role.Host || (role == Role.Auto && Application.platform != RuntimePlatform.Android);
 
         if (isHost)
