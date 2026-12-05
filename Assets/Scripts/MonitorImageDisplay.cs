@@ -1,7 +1,6 @@
 using System;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(NetworkObject))]
 public sealed class MonitorImageDisplay : NetworkBehaviour
@@ -83,16 +82,24 @@ public sealed class MonitorImageDisplay : NetworkBehaviour
 
     private void Update()
     {
-        var keyboard = Keyboard.current;
-        if (keyboard != null && CanControl())
-        {
-            if (keyboard.f6Key.wasPressedThisFrame) ActivateStage(1);
-            else if (keyboard.f7Key.wasPressedThisFrame) ActivateStage(2);
-            else if (keyboard.f8Key.wasPressedThisFrame) ActivateStage(3);
-        }
         RefreshScreen();
     }
 
+    /// <summary>Seconds the current image is still on the screen (0 = no image).</summary>
+    public float SecondsLeft
+    {
+        get
+        {
+            var state = IsSpawned ? presentation.Value : editorPresentation;
+            var left = state.Stage > 0 ? state.End - CurrentTime() : 0;
+            return left > 0 ? (float)left : 0f;
+        }
+    }
+
+    /// <summary>Can a new image be shown right now? (Only on the PC, and only after the current image has ended.)</summary>
+    public bool CanShowImage => displayMaterial && CanControl() && SecondsLeft <= 0f;
+
+    /// <summary>Shows a random image of the stage (1 = neutral, 2 = unusual, 3 = embarrassing) for a few seconds.</summary>
     public void ActivateStage(int stage)
     {
         if (!displayMaterial || !CanControl() || stage < 1 || stage > 3)

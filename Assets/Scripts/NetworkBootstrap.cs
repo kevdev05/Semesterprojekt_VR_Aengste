@@ -230,6 +230,8 @@ public class NetworkBootstrap : MonoBehaviour
     // On-screen status for the PC (not visible inside the headset).
     private void OnGUI()
     {
+        // Only needed when there is no status text in a window (e.g. the therapist window shows it).
+        if (statusText != null && statusText.isActiveAndEnabled) return;
         GUI.Label(new Rect(10, 10, 1000, 30), status);
     }
 
