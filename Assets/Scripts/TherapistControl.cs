@@ -13,6 +13,8 @@ using Unity.Netcode.Components;
 /// A stage change reaches the NPCs one after another, not all at once.
 ///
 /// Random glances and random chair movements continue in the background for NPCs who look at the patient.
+/// NPCs with more than one sitting idle ("Idle Count") change their sitting idle now and then, one NPC at a time.
+/// If more than two NPCs whisper in a stage, neighbours form pairs that can change after a pause.
 ///
 /// Animations: each role uses an Animator parameter (see "Parameters"). As long as NPC_Shared.controller has
 /// no state for it, only the head movement is shown. A new animation needs a state using that parameter, no code.
@@ -24,7 +26,7 @@ public class TherapistControl : MonoBehaviour
     public enum Role
     {
         Attentive,      // looks at the patient, nods now and then
-        Whisper,        // whispers with the neighbour, looks at the patient now and then
+        Whisper,        // whispers with the neighbour (they take turns), looks at the patient now and then
         TalkLoud,       // talks loudly with the neighbour, looks at the patient now and then
         Phone,          // looks at the phone, looks up at the patient now and then
         ArmsCrossed,    // arms crossed, shakes the head now and then
@@ -40,8 +42,14 @@ public class TherapistControl : MonoBehaviour
         public Animator animator;
         [Tooltip("Mirror the head shake: shake towards the table.")]
         public bool mirrorHeadShake;
-        [Tooltip("Animator Bools that are on the whole time (e.g. CrossedLegs).")]
+        [Tooltip("Animator Bools that are on the whole time.")]
         public string[] startOn = new string[0];
+        [Tooltip("How many sitting idles fit this NPC (Animator states Idle0, Idle1, ... filled in its override controller). " +
+                 "With more than one, the NPC changes its sitting idle now and then.")]
+        [Range(1, 3)] public int idleCount = 1;
+        [Tooltip("How many nod types fit this NPC (Animator states HeadNod0, HeadNod1, ... filled in its override controller). " +
+                 "Each nod picks one at random, never the same twice in a row.")]
+        [Range(1, 3)] public int nodCount = 1;
 
         [Header("Role per stage")]
         public Role niedrig = Role.Attentive;
@@ -53,11 +61,17 @@ public class TherapistControl : MonoBehaviour
         [NonSerialized] public ChairSwivel chair;
         [NonSerialized] public NetworkAnimator netAnimator;
         [NonSerialized] public int armFitLayer;              // additive correction layer (always on)
+        [NonSerialized] public int headLayer;                // layer of the head gestures (nod, head shake)
         [NonSerialized] public bool hasRole;                 // false until the first role is applied
         [NonSerialized] public Role role;                    // role being played right now
         [NonSerialized] public Npc partner;                  // Whisper/TalkLoud: the neighbour
         [NonSerialized] public bool acting;                  // Whisper/TalkLoud/Phone: true = doing it, false = looking at the patient
         [NonSerialized] public bool partnerActing;           // what the partner (pair leader) wants this NPC to do next
+        [NonSerialized] public bool speaker;                 // Whisper: true = whispers, false = turns the head and listens
+        [NonSerialized] public bool whisperSpare;            // should whisper in this stage; waits for a partner (looks at the patient meanwhile)
+        [NonSerialized] public int idle;                     // sitting idle playing right now
+        [NonSerialized] public int nodType;                  // nod type the next nod will use
+        [NonSerialized] public float nextIdle;               // time of the next sitting idle change
         [NonSerialized] public float nextSwitch;             // time to switch between acting and looking at the patient
         [NonSerialized] public float nextGesture;            // time of the next nod / head shake / laugh / yawn
         [NonSerialized] public float nextGlance, glanceEnd;  // random looking
@@ -91,7 +105,19 @@ public class TherapistControl : MonoBehaviour
     public Vector2 phoneFor = new Vector2(8f, 20f);
     public Vector2 phonePause = new Vector2(2f, 5f);
     [Tooltip("At least this many seconds between two nods, head shakes, laughs or yawns of different NPCs.")]
-    public float gestureGap = 1.5f;
+    public float gestureGap = 6f;
+
+    [Header("Whisper pairs")]
+    [Tooltip("Only neighbours closer than this (metres) whisper together.")]
+    public float whisperPairDistance = 1.5f;
+    [Tooltip("If more than two NPCs whisper in a stage, the pairs can change after a pause. Chance per pause (0..1).")]
+    [Range(0f, 1f)] public float whisperSwapChance = 0.5f;
+
+    [Header("Sitting idles")]
+    [Tooltip("An NPC with more than one sitting idle changes it after this many seconds (shortest, longest).")]
+    public Vector2 idleEvery = new Vector2(25f, 60f);
+    [Tooltip("At least this many seconds between two NPCs changing their sitting idle.")]
+    public float idleGap = 6f;
 
     [Header("Parameters (Animator)")]
     public string nodTrigger = "HeadNod";
@@ -102,6 +128,12 @@ public class TherapistControl : MonoBehaviour
     public string talkBool = "TalkLoud";
     public string phoneBool = "Phone";
     public string armsCrossedBool = "ArmsCrossed";
+    [Tooltip("Bool: mirror the whisper so the NPC leans to the left (partner on its left).")]
+    public string whisperMirrorBool = "WhisperMirror";
+    [Tooltip("Int: which sitting idle (state Idle0, Idle1, ...) plays.")]
+    public string idleInt = "Idle";
+    [Tooltip("Int: which nod type (state HeadNod0, HeadNod1, ...) the next nod uses.")]
+    public string nodTypeInt = "NodType";
 
     [Header("Random looking")]
     [Tooltip("NPCs who look at the patient glance away now and then.")]
@@ -136,6 +168,8 @@ public class TherapistControl : MonoBehaviour
     Stage appliedStage;
     float lastGlance = -100f;
     float lastGesture = -100f;
+    float lastIdleChange = -100f;
+    readonly List<Npc> spares = new List<Npc>();
     bool initialized;
     Transform assignedQuestHead;
     bool questHeadAssigned;
@@ -173,10 +207,23 @@ public class TherapistControl : MonoBehaviour
             n.netAnimator = n.animator.GetComponent<NetworkAnimator>();
             n.chair = n.animator.GetComponentInParent<ChairSwivel>();
             n.armFitLayer = n.animator.GetLayerIndex("ArmFit");
+            n.headLayer = n.animator.GetLayerIndex("Head");
 
             n.animator.SetBool(MirrorHash, n.mirrorHeadShake);
             n.animator.SetFloat(OffsetHash, i / (float)npcs.Length);
             foreach (var p in n.startOn) n.animator.SetBool(p, true);
+
+            // Start in a random sitting idle, without a transition.
+            n.idle = UnityEngine.Random.Range(0, Mathf.Max(1, n.idleCount));
+            if (HasParameter(n.animator, idleInt))
+            {
+                n.animator.SetInteger(idleInt, n.idle);
+                n.animator.Play("Idle" + n.idle, 0, UnityEngine.Random.value);
+            }
+            n.nextIdle = Time.time + RandomIn(idleEvery) * UnityEngine.Random.Range(0.3f, 1f);
+
+            n.nodType = UnityEngine.Random.Range(0, Mathf.Max(1, n.nodCount));
+            SetInt(n, nodTypeInt, n.nodType);
 
             n.nextGlance = Time.time + UnityEngine.Random.Range(2f, lookAtPatient.y);
             FirstChairMove(n);
@@ -217,6 +264,8 @@ public class TherapistControl : MonoBehaviour
         foreach (var n in npcs)
             if (n.Usable && n.hasRole) UpdateRole(n);
 
+        UpdateWhisperPairs();
+        UpdateIdles();
         UpdateGlances();
         UpdateChairs();
     }
@@ -227,6 +276,16 @@ public class TherapistControl : MonoBehaviour
     void ApplyRole(Npc n)
     {
         Role r = n.RoleIn(appliedStage);
+        if (n.role == Role.Whisper && n.partner != null) BreakPair(n);
+
+        // Whisperers wait (looking at the patient) until UpdateWhisperPairs gives them a partner.
+        n.whisperSpare = r == Role.Whisper;
+        n.partner = null;
+        StartRole(n, r == Role.Whisper ? Role.Attentive : r);
+    }
+
+    void StartRole(Npc n, Role r)
+    {
         n.role = r;
         n.hasRole = true;
 
@@ -235,10 +294,13 @@ public class TherapistControl : MonoBehaviour
         SetBool(n, phoneBool, r == Role.Phone);
         SetBool(n, armsCrossedBool, r == Role.ArmsCrossed);
 
-        n.partner = r == Role.Whisper || r == Role.TalkLoud ? FindPartner(n, r) : null;
+        // Whisper partners are set by Pair(), loud talkers talk with their nearest neighbour.
+        if (r == Role.TalkLoud) n.partner = FindPartner(n, r);
+        else if (r != Role.Whisper) n.partner = null;
 
         if (r == Role.Whisper || r == Role.TalkLoud || r == Role.Phone)
         {
+            if (!IsLeader(n)) n.partnerActing = true;
             SetActing(n, true);
             // In a pair only the leader decides when to pause; the partner follows.
             n.nextSwitch = IsLeader(n) ? Time.time + RandomIn(ActFor(n)) : float.MaxValue;
@@ -261,6 +323,13 @@ public class TherapistControl : MonoBehaviour
         {
             if (IsLeader(n))
             {
+                // After a pause, a whisper pair may split up so other neighbours can whisper.
+                if (!n.acting && n.role == Role.Whisper && n.partner != null &&
+                    WhisperCandidates() > 2 && UnityEngine.Random.value < whisperSwapChance)
+                {
+                    BreakPair(n);
+                    return;
+                }
                 SetActing(n, !n.acting);
                 n.nextSwitch = Time.time + RandomIn(n.acting ? ActFor(n) : ActPause(n));
                 var p = n.partner;
@@ -287,6 +356,13 @@ public class TherapistControl : MonoBehaviour
             return;
         }
         Fire(n, trigger);
+        if (trigger == nodTrigger && n.nodCount > 1)
+        {
+            // Choose the next nod type now, so it has reached the headset long before the next nod.
+            int next = UnityEngine.Random.Range(0, n.nodCount - 1);
+            n.nodType = next >= n.nodType ? next + 1 : next;
+            SetInt(n, nodTypeInt, n.nodType);
+        }
         lastGesture = Time.time;
         n.nextGesture = Time.time + RandomIn(GestureEvery(n.role));
         n.nextGlance = Mathf.Max(n.nextGlance, Time.time + 3f);
@@ -300,7 +376,24 @@ public class TherapistControl : MonoBehaviour
         {
             case Role.Whisper:
             case Role.TalkLoud:
-                SetBool(n, n.role == Role.Whisper ? whisperBool : talkBool, on);
+                if (n.role == Role.Whisper)
+                {
+                    // Whispering: one whispers, the other turns the head and listens. Each round the pair
+                    // leader picks who whispers, so they take turns at random.
+                    if (on && IsLeader(n))
+                    {
+                        n.speaker = n.partner == null || UnityEngine.Random.value < 0.5f;
+                        var p = n.partner;
+                        if (p != null && p.partner == n)
+                        {
+                            p.speaker = !n.speaker;
+                            if (p.role == Role.Whisper && p.acting) SetBool(p, whisperBool, p.speaker);
+                        }
+                    }
+                    SetBool(n, whisperMirrorBool, PartnerOnLeft(n));
+                    SetBool(n, whisperBool, on && n.speaker);
+                }
+                else SetBool(n, talkBool, on);
                 if (h != null)
                 {
                     if (on && n.partner != null && n.partner.headLook != null) h.LookAtPerson(n.partner.headLook);
@@ -315,6 +408,111 @@ public class TherapistControl : MonoBehaviour
                 break;
         }
     }
+
+    // ------------------------------------------------ whisper pairs
+
+    /// <summary>How many NPCs should whisper in this stage.</summary>
+    int WhisperCandidates()
+    {
+        int count = 0;
+        foreach (var n in npcs)
+            if (n.Usable && n.RoleIn(appliedStage) == Role.Whisper) count++;
+        return count;
+    }
+
+    /// <summary>Gives waiting whisperers a partner: a random pair of neighbours.</summary>
+    void UpdateWhisperPairs()
+    {
+        spares.Clear();
+        foreach (var n in npcs)
+            if (n.Usable && n.hasRole && n.whisperSpare && n.partner == null) spares.Add(n);
+
+        while (spares.Count >= 2)
+        {
+            // Shuffle, then take the first pair of neighbours.
+            for (int i = spares.Count - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (spares[i], spares[j]) = (spares[j], spares[i]);
+            }
+            bool paired = false;
+            for (int i = 0; i < spares.Count && !paired; i++)
+                for (int j = i + 1; j < spares.Count && !paired; j++)
+                {
+                    var a = spares[i];
+                    var b = spares[j];
+                    if (Vector3.Distance(a.animator.transform.position, b.animator.transform.position) > whisperPairDistance) continue;
+                    Pair(a, b);
+                    spares.Remove(a);
+                    spares.Remove(b);
+                    paired = true;
+                }
+            if (!paired) return;
+        }
+    }
+
+    void Pair(Npc a, Npc b)
+    {
+        a.partner = b;
+        b.partner = a;
+        Npc leader = IsLeader(a) ? a : b;
+        StartRole(leader, Role.Whisper);            // the leader picks who whispers first
+        StartRole(leader == a ? b : a, Role.Whisper);
+    }
+
+    /// <summary>Ends a whisper pair. Both look at the patient until they get a (maybe new) partner.</summary>
+    void BreakPair(Npc n)
+    {
+        var p = n.partner;
+        n.partner = null;
+        StartRole(n, Role.Attentive);
+        if (p != null && p.partner == n)
+        {
+            p.partner = null;
+            StartRole(p, Role.Attentive);
+        }
+    }
+
+    /// <summary>Is the partner on the NPC's left side? (The whisper animation leans to the right.)</summary>
+    static bool PartnerOnLeft(Npc n)
+    {
+        if (n.partner == null) return false;
+        Vector3 toPartner = n.partner.animator.transform.position - n.animator.transform.position;
+        return Vector3.Dot(toPartner, n.animator.transform.right) < 0f;
+    }
+
+    // ------------------------------------------------ sitting idles
+
+    /// <summary>Now and then an NPC changes to another of its sitting idles (slow blend, set in the Animator) and turns its chair a little.</summary>
+    void UpdateIdles()
+    {
+        if (Time.time < lastIdleChange + idleGap) return;
+        foreach (var n in npcs)
+        {
+            if (!n.Usable || n.idleCount < 2 || Time.time < n.nextIdle) continue;
+            if (IsAnimating(n) || (n.headLook != null && n.headLook.IsGlancing))
+            {
+                n.nextIdle = Time.time + UnityEngine.Random.Range(1f, 3f); // not during a gesture: try again a bit later
+                continue;
+            }
+            int next = UnityEngine.Random.Range(0, n.idleCount - 1);
+            if (next >= n.idle) next++;                                     // always a different idle
+            n.idle = next;
+            n.animator.SetInteger(idleInt, next);
+            n.nextIdle = Time.time + RandomIn(idleEvery);
+
+            // Changing the sitting position also moves the chair a little, as if the NPC pushed it.
+            if (n.chair != null && n.chair.isActiveAndEnabled)
+            {
+                n.chair.StartMove();
+                n.nextChair = Time.time + n.chair.Duration + RandomIn(chairWait);
+            }
+            lastIdleChange = Time.time;
+            return;                                                         // one NPC at a time
+        }
+    }
+
+    // ------------------------------------------------ partners
 
     /// <summary>The nearest other NPC with the same role in this stage.</summary>
     Npc FindPartner(Npc n, Role r)
@@ -370,6 +568,12 @@ public class TherapistControl : MonoBehaviour
             n.animator.SetBool(parameter, on);
     }
 
+    static void SetInt(Npc n, string parameter, int value)
+    {
+        if (!string.IsNullOrEmpty(parameter) && HasParameter(n.animator, parameter))
+            n.animator.SetInteger(parameter, value);
+    }
+
     /// <summary>Plays a trigger on the host and on the headset.</summary>
     static void Fire(Npc n, string trigger)
     {
@@ -388,14 +592,15 @@ public class TherapistControl : MonoBehaviour
     /// <summary>
     /// Is an animation playing? True while any layer above the base plays a clip or the sitting pose changes.
     /// Additive correction layers are always on and don't count.
+    /// ignoreHead: head-only gestures (nod, head shake) don't count, e.g. the chair may keep swinging during a nod.
     /// </summary>
-    static bool IsAnimating(Npc n)
+    static bool IsAnimating(Npc n, bool ignoreHead = false, bool ignoreIdleChange = false)
     {
         var a = n.animator;
-        if (a.IsInTransition(0)) return true;
+        if (!ignoreIdleChange && a.IsInTransition(0)) return true;
         for (int i = 1; i < a.layerCount; i++)
         {
-            if (i == n.armFitLayer) continue;
+            if (i == n.armFitLayer || (ignoreHead && i == n.headLayer)) continue;
             if (a.GetCurrentAnimatorClipInfoCount(i) > 0 || a.IsInTransition(i)) return true;
         }
         return false;
@@ -437,7 +642,7 @@ public class TherapistControl : MonoBehaviour
 
     // ------------------------------------------------ random chairs
 
-    /// <summary>Random chairs: a chair turns a little now and then, but never during an animation.</summary>
+    /// <summary>Random chairs: a chair turns a little now and then, but not during a body animation (nods and head shakes are fine).</summary>
     void UpdateChairs()
     {
         int moving = 0;
@@ -449,7 +654,8 @@ public class TherapistControl : MonoBehaviour
             if (n.chair == null || !n.Usable) continue;
             if (n.chairRate != n.chair.movesPerMinute) FirstChairMove(n);   // slider changed while playing
 
-            if (IsAnimating(n))
+            // Nods, head shakes and sitting idle changes don't stop the chair (an idle change even moves it).
+            if (IsAnimating(n, ignoreHead: true, ignoreIdleChange: true))
             {
                 if (!n.busy) n.chair.Stop();
                 n.busy = true;
