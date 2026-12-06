@@ -50,6 +50,9 @@ public class TherapistControl : MonoBehaviour
         [Tooltip("How many nod types fit this NPC (Animator states HeadNod0, HeadNod1, ... filled in its override controller). " +
                  "Each nod picks one at random, never the same twice in a row.")]
         [Range(1, 3)] public int nodCount = 1;
+        [Tooltip("Small restless movements (Animator Trigger or Bool, e.g. FidgetFeet, RubbingArm), one at random now and then " +
+                 "from the 'Fidget From' stage on. A Bool stays on for 'Fidget Hold' seconds.")]
+        public string[] fidgets = new string[0];
 
         [Header("Role per stage")]
         public Role niedrig = Role.Attentive;
@@ -72,6 +75,9 @@ public class TherapistControl : MonoBehaviour
         [NonSerialized] public int idle;                     // sitting idle playing right now
         [NonSerialized] public int nodType;                  // nod type the next nod will use
         [NonSerialized] public float nextIdle;               // time of the next sitting idle change
+        [NonSerialized] public float nextFidget = -1f;       // time of the next fidget (-1: not planned yet)
+        [NonSerialized] public string fidgetOn;              // fidget Bool that is on right now
+        [NonSerialized] public float fidgetEnd;              // time to switch it off
         [NonSerialized] public float nextSwitch;             // time to switch between acting and looking at the patient
         [NonSerialized] public float nextGesture;            // time of the next nod / head shake / laugh / yawn
         [NonSerialized] public float nextGlance, glanceEnd;  // random looking
@@ -118,6 +124,16 @@ public class TherapistControl : MonoBehaviour
     public Vector2 idleEvery = new Vector2(25f, 60f);
     [Tooltip("At least this many seconds between two NPCs changing their sitting idle.")]
     public float idleGap = 6f;
+
+    [Header("Fidgeting (restless movements, set per NPC)")]
+    [Tooltip("NPCs fidget from this stage on (calm in the stages before).")]
+    public Stage fidgetFrom = Stage.Mittel;
+    [Tooltip("Seconds between two fidgets of one NPC (shortest, longest).")]
+    public Vector2 fidgetEvery = new Vector2(25f, 50f);
+    [Tooltip("A fidget Bool (e.g. RubbingArm) stays on this many seconds (shortest, longest).")]
+    public Vector2 fidgetHold = new Vector2(4f, 8f);
+    [Tooltip("At least this many seconds between two NPCs starting to fidget.")]
+    public float fidgetGap = 4f;
 
     [Header("Parameters (Animator)")]
     public string nodTrigger = "HeadNod";
@@ -169,6 +185,7 @@ public class TherapistControl : MonoBehaviour
     float lastGlance = -100f;
     float lastGesture = -100f;
     float lastIdleChange = -100f;
+    float lastFidget = -100f;
     readonly List<Npc> spares = new List<Npc>();
     bool initialized;
     Transform assignedQuestHead;
@@ -176,6 +193,7 @@ public class TherapistControl : MonoBehaviour
 
     static readonly int MirrorHash = Animator.StringToHash("MirrorHeadShake");
     static readonly int OffsetHash = Animator.StringToHash("IdleOffset");
+    const string HoldTag = "Hold";
 
     /// <summary>For the therapist window: 0 = Niedrig, 1 = Mittel, 2 = Hoch.</summary>
     public void SetStage(int index) => SetStage((Stage)Mathf.Clamp(index, 0, 2));
@@ -266,6 +284,7 @@ public class TherapistControl : MonoBehaviour
 
         UpdateWhisperPairs();
         UpdateIdles();
+        UpdateFidgets();
         UpdateGlances();
         UpdateChairs();
     }
@@ -512,6 +531,53 @@ public class TherapistControl : MonoBehaviour
         }
     }
 
+    // ------------------------------------------------ fidgeting
+
+    /// <summary>From 'Fidget From' on, NPCs with fidgets move restlessly now and then (one NPC at a time).</summary>
+    void UpdateFidgets()
+    {
+        foreach (var n in npcs)
+        {
+            if (!n.Usable || n.fidgets == null || n.fidgets.Length == 0) continue;
+
+            // A fidget Bool is on: switch it off after its time (or right away in a calm stage).
+            if (n.fidgetOn != null)
+            {
+                if (Time.time < n.fidgetEnd && appliedStage >= fidgetFrom) continue;
+                SetBool(n, n.fidgetOn, false);
+                n.fidgetOn = null;
+                n.nextFidget = Time.time + RandomIn(fidgetEvery);
+                continue;
+            }
+
+            if (appliedStage < fidgetFrom) { n.nextFidget = -1f; continue; }
+            if (n.nextFidget < 0f)          // stage just started: first fidget somewhere within the interval
+                n.nextFidget = Time.time + RandomIn(fidgetEvery) * UnityEngine.Random.Range(0.3f, 1f);
+            if (Time.time < n.nextFidget) continue;
+
+            // Not during another body animation (nods and held poses are fine) and not together with another NPC.
+            if (Time.time < lastFidget + fidgetGap || IsAnimating(n, ignoreHead: true))
+            {
+                n.nextFidget = Time.time + UnityEngine.Random.Range(1f, 3f); // try again a bit later
+                continue;
+            }
+
+            string p = n.fidgets[UnityEngine.Random.Range(0, n.fidgets.Length)];
+            if (ParameterType(n.animator, p) == AnimatorControllerParameterType.Bool)
+            {
+                SetBool(n, p, true);
+                n.fidgetOn = p;
+                n.fidgetEnd = Time.time + RandomIn(fidgetHold);
+            }
+            else
+            {
+                Fire(n, p);
+                n.nextFidget = Time.time + RandomIn(fidgetEvery);
+            }
+            lastFidget = Time.time;
+        }
+    }
+
     // ------------------------------------------------ partners
 
     /// <summary>The nearest other NPC with the same role in this stage.</summary>
@@ -589,9 +655,16 @@ public class TherapistControl : MonoBehaviour
         return false;
     }
 
+    static AnimatorControllerParameterType ParameterType(Animator a, string name)
+    {
+        foreach (var p in a.parameters)
+            if (p.name == name) return p.type;
+        return AnimatorControllerParameterType.Trigger;
+    }
+
     /// <summary>
     /// Is an animation playing? True while any layer above the base plays a clip or the sitting pose changes.
-    /// Additive correction layers are always on and don't count.
+    /// Additive correction layers are always on and don't count, nor do held poses (Animator state tag "Hold").
     /// ignoreHead: head-only gestures (nod, head shake) don't count, e.g. the chair may keep swinging during a nod.
     /// </summary>
     static bool IsAnimating(Npc n, bool ignoreHead = false, bool ignoreIdleChange = false)
@@ -601,6 +674,8 @@ public class TherapistControl : MonoBehaviour
         for (int i = 1; i < a.layerCount; i++)
         {
             if (i == n.armFitLayer || (ignoreHead && i == n.headLayer)) continue;
+            // Held poses (phone, crossed arms) last the whole role: chairs and sitting idles go on meanwhile.
+            if (!a.IsInTransition(i) && a.GetCurrentAnimatorStateInfo(i).IsTag(HoldTag)) continue;
             if (a.GetCurrentAnimatorClipInfoCount(i) > 0 || a.IsInTransition(i)) return true;
         }
         return false;
