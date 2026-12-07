@@ -785,6 +785,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1821634856}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1821634857}
   m_SourcePrefab: {fileID: 100100000, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
 --- !u!4 &73624225 stripped
 Transform:
@@ -2259,6 +2262,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 98283a4dba533274091c3bf888318bca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2034639551}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 98283a4dba533274091c3bf888318bca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2034639552}
   m_SourcePrefab: {fileID: 100100000, guid: 98283a4dba533274091c3bf888318bca, type: 3}
 --- !u!1 &282248912
 GameObject:
@@ -3371,16 +3377,23 @@ MonoBehaviour:
   m_Animator: {fileID: 400821604}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 5
+    Layer: 1
     OriginatingState: -1459219776
-    DestinationState: 1907624015
-    TransitionDuration: 0.4
-    TriggerNameHash: 1907624015
-    TransitionIndex: 0
+    DestinationState: -481006462
+    TransitionDuration: 0.3
+    TriggerNameHash: -481006462
+    TransitionIndex: 5
+  - IsCrossFadeExit: 0
+    Layer: 1
+    OriginatingState: -1459219776
+    DestinationState: 337681741
+    TransitionDuration: 0.5
+    TriggerNameHash: 337681741
+    TransitionIndex: 7
   - IsCrossFadeExit: 0
     Layer: 6
     OriginatingState: -1459219776
-    DestinationState: -703988440
+    DestinationState: -1044873690
     TransitionDuration: 0.12
     TriggerNameHash: -703988440
     TransitionIndex: 0
@@ -3405,6 +3418,13 @@ MonoBehaviour:
     TransitionDuration: 0.12
     TriggerNameHash: 1880700611
     TransitionIndex: 3
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -1228976464
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: RubbingArm
@@ -3438,7 +3458,7 @@ MonoBehaviour:
     - name: FidgetFeet
       NameHash: 1907624015
       Synchronize: 1
-      ParameterType: 9
+      ParameterType: 4
     - name: MirrorHeadShake
       NameHash: -790334842
       Synchronize: 1
@@ -3483,6 +3503,14 @@ MonoBehaviour:
       NameHash: 299932243
       Synchronize: 1
       ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
 --- !u!114 &400821606
 MonoBehaviour:
@@ -3829,16 +3857,23 @@ MonoBehaviour:
   m_Animator: {fileID: 404674571}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 5
+    Layer: 1
     OriginatingState: -1459219776
-    DestinationState: 1907624015
-    TransitionDuration: 0.4
-    TriggerNameHash: 1907624015
-    TransitionIndex: 0
+    DestinationState: -481006462
+    TransitionDuration: 0.3
+    TriggerNameHash: -481006462
+    TransitionIndex: 5
+  - IsCrossFadeExit: 0
+    Layer: 1
+    OriginatingState: -1459219776
+    DestinationState: 337681741
+    TransitionDuration: 0.5
+    TriggerNameHash: 337681741
+    TransitionIndex: 7
   - IsCrossFadeExit: 0
     Layer: 6
     OriginatingState: -1459219776
-    DestinationState: -703988440
+    DestinationState: -1044873690
     TransitionDuration: 0.12
     TriggerNameHash: -703988440
     TransitionIndex: 0
@@ -3863,6 +3898,13 @@ MonoBehaviour:
     TransitionDuration: 0.12
     TriggerNameHash: 1880700611
     TransitionIndex: 3
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -1228976464
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: RubbingArm
@@ -3896,7 +3938,7 @@ MonoBehaviour:
     - name: FidgetFeet
       NameHash: 1907624015
       Synchronize: 1
-      ParameterType: 9
+      ParameterType: 4
     - name: MirrorHeadShake
       NameHash: -790334842
       Synchronize: 1
@@ -3941,7 +3983,52 @@ MonoBehaviour:
       NameHash: 299932243
       Synchronize: 1
       ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
+--- !u!114 &404674573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404674565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
+  animator: {fileID: 404674571}
+  talkStates:
+  - TalkIn
+  - TalkLoop
+  laughStates:
+  - Laugh
+  yawnStates:
+  - Yawn
+  openShape: mouthOpen
+  smileShape: mouthSmile
+  jaw: {fileID: 0}
+  jawAxis: {x: 0, y: 0, z: 1}
+  jawOpenDegrees: 20
+  talkOpen: 55
+  syllablesPerSecond: 4.5
+  laughOpen: 75
+  laughSmile: 90
+  laughPulses: 4
+  yawnOpen: 100
+  steadySmile: 60
+  smileBool: Smile
+  laughClips: []
+  talkClips: []
+  yawnClips: []
+  volume: 0.8
 --- !u!1001 &406616391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9774,6 +9861,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1113294937}
   m_Mesh: {fileID: -4696941430677704357, guid: f5849da428dc01247b374f6836b323b3, type: 3}
+--- !u!4 &1119063028 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1896526759529954774, guid: b02ab6defa2b12e48816f8a260921659, type: 3}
+  m_PrefabInstance: {fileID: 73624224}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1133434952
 GameObject:
   m_ObjectHideFlags: 0
@@ -12212,16 +12304,23 @@ MonoBehaviour:
   m_Animator: {fileID: 1322257951}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 5
+    Layer: 1
     OriginatingState: -1459219776
-    DestinationState: 1907624015
-    TransitionDuration: 0.4
-    TriggerNameHash: 1907624015
-    TransitionIndex: 0
+    DestinationState: -481006462
+    TransitionDuration: 0.3
+    TriggerNameHash: -481006462
+    TransitionIndex: 5
+  - IsCrossFadeExit: 0
+    Layer: 1
+    OriginatingState: -1459219776
+    DestinationState: 337681741
+    TransitionDuration: 0.5
+    TriggerNameHash: 337681741
+    TransitionIndex: 7
   - IsCrossFadeExit: 0
     Layer: 6
     OriginatingState: -1459219776
-    DestinationState: -703988440
+    DestinationState: -1044873690
     TransitionDuration: 0.12
     TriggerNameHash: -703988440
     TransitionIndex: 0
@@ -12246,6 +12345,13 @@ MonoBehaviour:
     TransitionDuration: 0.12
     TriggerNameHash: 1880700611
     TransitionIndex: 3
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -1228976464
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: RubbingArm
@@ -12279,7 +12385,7 @@ MonoBehaviour:
     - name: FidgetFeet
       NameHash: 1907624015
       Synchronize: 1
-      ParameterType: 9
+      ParameterType: 4
     - name: MirrorHeadShake
       NameHash: -790334842
       Synchronize: 1
@@ -12324,6 +12430,14 @@ MonoBehaviour:
       NameHash: 299932243
       Synchronize: 1
       ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
 --- !u!4 &1323981349 stripped
 Transform:
@@ -12701,16 +12815,23 @@ MonoBehaviour:
   m_Animator: {fileID: 1376963124}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 5
+    Layer: 1
     OriginatingState: -1459219776
-    DestinationState: 1907624015
-    TransitionDuration: 0.4
-    TriggerNameHash: 1907624015
-    TransitionIndex: 0
+    DestinationState: -481006462
+    TransitionDuration: 0.3
+    TriggerNameHash: -481006462
+    TransitionIndex: 5
+  - IsCrossFadeExit: 0
+    Layer: 1
+    OriginatingState: -1459219776
+    DestinationState: 337681741
+    TransitionDuration: 0.5
+    TriggerNameHash: 337681741
+    TransitionIndex: 7
   - IsCrossFadeExit: 0
     Layer: 6
     OriginatingState: -1459219776
-    DestinationState: -703988440
+    DestinationState: -1044873690
     TransitionDuration: 0.12
     TriggerNameHash: -703988440
     TransitionIndex: 0
@@ -12735,6 +12856,13 @@ MonoBehaviour:
     TransitionDuration: 0.12
     TriggerNameHash: 1880700611
     TransitionIndex: 3
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -1228976464
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: RubbingArm
@@ -12768,7 +12896,7 @@ MonoBehaviour:
     - name: FidgetFeet
       NameHash: 1907624015
       Synchronize: 1
-      ParameterType: 9
+      ParameterType: 4
     - name: MirrorHeadShake
       NameHash: -790334842
       Synchronize: 1
@@ -12813,7 +12941,52 @@ MonoBehaviour:
       NameHash: 299932243
       Synchronize: 1
       ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
+--- !u!114 &1376963126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376963116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
+  animator: {fileID: 1376963124}
+  talkStates:
+  - TalkIn
+  - TalkLoop
+  laughStates:
+  - Laugh
+  yawnStates:
+  - Yawn
+  openShape: mouthOpen
+  smileShape: mouthSmile
+  jaw: {fileID: 0}
+  jawAxis: {x: 0, y: 0, z: 1}
+  jawOpenDegrees: 20
+  talkOpen: 55
+  syllablesPerSecond: 4.5
+  laughOpen: 75
+  laughSmile: 90
+  laughPulses: 4
+  yawnOpen: 100
+  steadySmile: 60
+  smileBool: Smile
+  laughClips: []
+  talkClips: []
+  yawnClips: []
+  volume: 0.8
 --- !u!1 &1384818030
 GameObject:
   m_ObjectHideFlags: 0
@@ -14691,6 +14864,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1376963125}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1376963126}
   m_SourcePrefab: {fileID: 100100000, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
 --- !u!1 &1570929170
 GameObject:
@@ -15641,6 +15817,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
       insertIndex: -1
       addedObject: {fileID: 404674572}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 404674573}
   m_SourcePrefab: {fileID: 100100000, guid: c2082470be7e5f14b90f0d65c125e969, type: 3}
 --- !u!1 &1670959479
 GameObject:
@@ -16225,7 +16404,9 @@ MonoBehaviour:
     mirrorHeadShake: 1
     startOn: []
     idleCount: 2
+    legsLeftIdle: -1
     nodCount: 3
+    shakeCount: 2
     fidgets:
     - FidgetFeet
     niedrig: 0
@@ -16236,7 +16417,9 @@ MonoBehaviour:
     mirrorHeadShake: 0
     startOn: []
     idleCount: 2
+    legsLeftIdle: 1
     nodCount: 3
+    shakeCount: 1
     fidgets: []
     niedrig: 1
     mittel: 3
@@ -16246,7 +16429,9 @@ MonoBehaviour:
     mirrorHeadShake: 1
     startOn: []
     idleCount: 2
+    legsLeftIdle: -1
     nodCount: 3
+    shakeCount: 1
     fidgets:
     - FidgetFeet
     - RubbingArm
@@ -16258,7 +16443,9 @@ MonoBehaviour:
     mirrorHeadShake: 0
     startOn: []
     idleCount: 3
+    legsLeftIdle: 2
     nodCount: 3
+    shakeCount: 2
     fidgets: []
     niedrig: 0
     mittel: 3
@@ -16268,7 +16455,9 @@ MonoBehaviour:
     mirrorHeadShake: 1
     startOn: []
     idleCount: 3
+    legsLeftIdle: 2
     nodCount: 3
+    shakeCount: 1
     fidgets: []
     niedrig: 1
     mittel: 1
@@ -16278,18 +16467,20 @@ MonoBehaviour:
     mirrorHeadShake: 0
     startOn: []
     idleCount: 2
+    legsLeftIdle: -1
     nodCount: 3
+    shakeCount: 1
     fidgets:
     - FidgetFeet
     niedrig: 1
     mittel: 1
     hoch: 2
   stage: 0
-  changeSpread: 2.5
+  changeStep: {x: 2.5, y: 4}
   nodEvery: {x: 8, y: 20}
   headShakeEvery: {x: 10, y: 20}
-  laughEvery: {x: 6, y: 14}
-  yawnEvery: {x: 14, y: 28}
+  laughEvery: {x: 20, y: 30}
+  yawnEvery: {x: 20, y: 40}
   whisperFor: {x: 6, y: 14}
   whisperPause: {x: 3, y: 7}
   talkFor: {x: 8, y: 16}
@@ -16304,6 +16495,9 @@ MonoBehaviour:
   fidgetFrom: 1
   fidgetEvery: {x: 25, y: 50}
   fidgetHold: {x: 4, y: 8}
+  feetFidget: FidgetFeet
+  feetHold: {x: 2, y: 2.5}
+  feetHoldHoch: {x: 6, y: 10}
   fidgetGap: 4
   nodTrigger: HeadNod
   headShakeTrigger: HeadShake
@@ -16313,9 +16507,11 @@ MonoBehaviour:
   talkBool: TalkLoud
   phoneBool: Phone
   armsCrossedBool: ArmsCrossed
+  smileBool: Smile
   whisperMirrorBool: WhisperMirror
   idleInt: Idle
   nodTypeInt: NodType
+  shakeTypeInt: ShakeType
   randomGlances: 1
   lookAtPatient: {x: 12, y: 30}
   lookAway: {x: 1.5, y: 4}
@@ -17322,16 +17518,23 @@ MonoBehaviour:
   m_Animator: {fileID: 1821634854}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 5
+    Layer: 1
     OriginatingState: -1459219776
-    DestinationState: 1907624015
-    TransitionDuration: 0.4
-    TriggerNameHash: 1907624015
-    TransitionIndex: 0
+    DestinationState: -481006462
+    TransitionDuration: 0.3
+    TriggerNameHash: -481006462
+    TransitionIndex: 5
+  - IsCrossFadeExit: 0
+    Layer: 1
+    OriginatingState: -1459219776
+    DestinationState: 337681741
+    TransitionDuration: 0.5
+    TriggerNameHash: 337681741
+    TransitionIndex: 7
   - IsCrossFadeExit: 0
     Layer: 6
     OriginatingState: -1459219776
-    DestinationState: -703988440
+    DestinationState: -1044873690
     TransitionDuration: 0.12
     TriggerNameHash: -703988440
     TransitionIndex: 0
@@ -17356,6 +17559,13 @@ MonoBehaviour:
     TransitionDuration: 0.12
     TriggerNameHash: 1880700611
     TransitionIndex: 3
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -1228976464
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: RubbingArm
@@ -17389,7 +17599,7 @@ MonoBehaviour:
     - name: FidgetFeet
       NameHash: 1907624015
       Synchronize: 1
-      ParameterType: 9
+      ParameterType: 4
     - name: MirrorHeadShake
       NameHash: -790334842
       Synchronize: 1
@@ -17434,6 +17644,14 @@ MonoBehaviour:
       NameHash: 299932243
       Synchronize: 1
       ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
 --- !u!114 &1821634856
 MonoBehaviour:
@@ -17453,6 +17671,43 @@ MonoBehaviour:
   states:
   - PhoneIn
   - PhoneLoop
+--- !u!114 &1821634857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821634849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
+  animator: {fileID: 1821634854}
+  talkStates:
+  - TalkIn
+  - TalkLoop
+  laughStates:
+  - Laugh
+  yawnStates:
+  - Yawn
+  openShape: mouthOpen
+  smileShape: mouthSmile
+  jaw: {fileID: 1119063028}
+  jawAxis: {x: 0, y: 0, z: 1}
+  jawOpenDegrees: 20
+  talkOpen: 55
+  syllablesPerSecond: 4.5
+  laughOpen: 75
+  laughSmile: 90
+  laughPulses: 4
+  yawnOpen: 100
+  steadySmile: 60
+  smileBool: Smile
+  laughClips: []
+  talkClips: []
+  yawnClips: []
+  volume: 0.8
 --- !u!1 &1838438740
 GameObject:
   m_ObjectHideFlags: 0
@@ -19210,16 +19465,23 @@ MonoBehaviour:
   m_Animator: {fileID: 2034639550}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
-    Layer: 5
+    Layer: 1
     OriginatingState: -1459219776
-    DestinationState: 1907624015
-    TransitionDuration: 0.4
-    TriggerNameHash: 1907624015
-    TransitionIndex: 0
+    DestinationState: -481006462
+    TransitionDuration: 0.3
+    TriggerNameHash: -481006462
+    TransitionIndex: 5
+  - IsCrossFadeExit: 0
+    Layer: 1
+    OriginatingState: -1459219776
+    DestinationState: 337681741
+    TransitionDuration: 0.5
+    TriggerNameHash: 337681741
+    TransitionIndex: 7
   - IsCrossFadeExit: 0
     Layer: 6
     OriginatingState: -1459219776
-    DestinationState: -703988440
+    DestinationState: -1044873690
     TransitionDuration: 0.12
     TriggerNameHash: -703988440
     TransitionIndex: 0
@@ -19244,6 +19506,13 @@ MonoBehaviour:
     TransitionDuration: 0.12
     TriggerNameHash: 1880700611
     TransitionIndex: 3
+  - IsCrossFadeExit: 0
+    Layer: 6
+    OriginatingState: -1459219776
+    DestinationState: -1228976464
+    TransitionDuration: 0.12
+    TriggerNameHash: -703988440
+    TransitionIndex: 4
   AnimatorParameterEntries:
     ParameterEntries:
     - name: RubbingArm
@@ -19277,7 +19546,7 @@ MonoBehaviour:
     - name: FidgetFeet
       NameHash: 1907624015
       Synchronize: 1
-      ParameterType: 9
+      ParameterType: 4
     - name: MirrorHeadShake
       NameHash: -790334842
       Synchronize: 1
@@ -19322,7 +19591,52 @@ MonoBehaviour:
       NameHash: 299932243
       Synchronize: 1
       ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
+--- !u!114 &2034639552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034639542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
+  animator: {fileID: 2034639550}
+  talkStates:
+  - TalkIn
+  - TalkLoop
+  laughStates:
+  - Laugh
+  yawnStates:
+  - Yawn
+  openShape: mouthOpen
+  smileShape: mouthSmile
+  jaw: {fileID: 0}
+  jawAxis: {x: 0, y: 0, z: 1}
+  jawOpenDegrees: 20
+  talkOpen: 55
+  syllablesPerSecond: 4.5
+  laughOpen: 75
+  laughSmile: 90
+  laughPulses: 4
+  yawnOpen: 100
+  steadySmile: 60
+  smileBool: Smile
+  laughClips: []
+  talkClips: []
+  yawnClips: []
+  volume: 0.8
 --- !u!1 &2035489269
 GameObject:
   m_ObjectHideFlags: 0
