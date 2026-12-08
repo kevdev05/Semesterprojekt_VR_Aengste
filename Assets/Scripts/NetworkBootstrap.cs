@@ -206,7 +206,7 @@ public class NetworkBootstrap : MonoBehaviour
         }
 
         NetworkObject avatar = Instantiate(vrAvatarPrefab);
-        avatar.SpawnAsPlayerObject(clientId, true);
+        avatar.SpawnAsPlayerObject(clientId, false);
     }
 
     // ---------- Cleanup / status ----------

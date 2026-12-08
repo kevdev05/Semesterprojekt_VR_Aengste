@@ -2724,6 +2724,7 @@ GameObject:
   - component: {fileID: 621740964}
   - component: {fileID: 621740963}
   - component: {fileID: 621740962}
+  - component: {fileID: 621740968}
   m_Layer: 2
   m_Name: Patient VR Rig (XR)
   m_TagString: Player
@@ -2840,6 +2841,18 @@ Transform:
   - {fileID: 637648431}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!114 &621740968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621740961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62efb64ab222d4b4c8d3ba571e6105a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentVRRig
 --- !u!1 &623194857
 GameObject:
   m_ObjectHideFlags: 0

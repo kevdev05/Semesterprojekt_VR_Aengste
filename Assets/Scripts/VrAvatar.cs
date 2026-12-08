@@ -38,7 +38,13 @@ public class VrAvatar : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!IsOwner || rig == null) return;
+        if (!IsOwner) return;
+
+        // Keep looking until the VR rig is found.
+        if (rig == null)
+            rig = FindFirstObjectByType<VrRigReferences>();
+
+        if (rig == null) return;
 
         Copy(rig.head, head);
         Copy(rig.leftHand, leftHand);

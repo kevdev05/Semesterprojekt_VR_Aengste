@@ -9,8 +9,13 @@ public class PlatformSwitch : MonoBehaviour
 
     void Awake()
     {
+        Debug.Log("Changing Rigs!");
         bool isVR = forceVR || Application.platform == RuntimePlatform.Android;
-        vrRig.SetActive(isVR);
+        if (vrRig != null)
+        {
+            vrRig.SetActive(isVR);
+        }
+        
         pcSetup.SetActive(!isVR);
     }
 }
