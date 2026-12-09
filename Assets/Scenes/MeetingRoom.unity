@@ -4132,6 +4132,9 @@ MonoBehaviour:
   - Laugh
   yawnStates:
   - Yawn
+  whisperStates:
+  - WhisperIn
+  - WhisperLoop
   openShape: mouthOpen
   smileShape: mouthSmile
   jaw: {fileID: 0}
@@ -4148,7 +4151,12 @@ MonoBehaviour:
   laughClips: []
   talkClips: []
   yawnClips: []
+  whisperClips:
+  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
+  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
+  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
   volume: 0.8
+  whisperVolume: 0.5
 --- !u!1001 &406616391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9112,6 +9120,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006026719}
   m_Mesh: {fileID: 2612484829133890337, guid: f5849da428dc01247b374f6836b323b3, type: 3}
+--- !u!1 &1006527620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1006527621}
+  m_Layer: 0
+  m_Name: Room Sound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1006527621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006527620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1205271213}
+  - {fileID: 1401764434}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1033634302 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5311823803429443790, guid: 98283a4dba533274091c3bf888318bca, type: 3}
@@ -10878,6 +10919,135 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1197472741}
   m_Mesh: {fileID: -6605761934851483708, guid: f5849da428dc01247b374f6836b323b3, type: 3}
+--- !u!1 &1205271212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1205271213}
+  - component: {fileID: 1205271214}
+  m_Layer: 0
+  m_Name: Office Hum
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1205271213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1205271212}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1006527621}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1205271214
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1205271212}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: f7ef598dc9dda6a43902494685470162, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.6
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 200
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &1210612995
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12943,6 +13113,9 @@ MonoBehaviour:
   - Laugh
   yawnStates:
   - Yawn
+  whisperStates:
+  - WhisperIn
+  - WhisperLoop
   openShape: mouthOpen
   smileShape: mouthSmile
   jaw: {fileID: 0}
@@ -12956,10 +13129,19 @@ MonoBehaviour:
   yawnOpen: 100
   steadySmile: 60
   smileBool: Smile
-  laughClips: []
+  laughClips:
+  - {fileID: 8300000, guid: 2d2b14b7423b8714fb1f6a2b1f2ebf06, type: 3}
+  - {fileID: 8300000, guid: 48a7f2db82c144646ac624e16ed37795, type: 3}
+  - {fileID: 8300000, guid: 14b49c20fa9702a47b3d0ee4367eeea0, type: 3}
+  - {fileID: 8300000, guid: 97d741088fe01ef4689b8cd3fbf5461e, type: 3}
+  - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
+  - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
+  - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
   talkClips: []
   yawnClips: []
+  whisperClips: []
   volume: 0.8
+  whisperVolume: 0.5
 --- !u!1 &1384818030
 GameObject:
   m_ObjectHideFlags: 0
@@ -13215,6 +13397,135 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1390950436}
   m_Mesh: {fileID: 4222157168475178053, guid: f5849da428dc01247b374f6836b323b3, type: 3}
+--- !u!1 &1401764433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1401764434}
+  - component: {fileID: 1401764435}
+  m_Layer: 0
+  m_Name: Window Outside
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1401764434
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401764433}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.4, y: 1.6, z: 3.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1006527621}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1401764435
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401764433}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 04d50ae606be133469df2e559bdc98c3, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.35
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 200
+  DopplerLevel: 1
+  MinDistance: 4
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1405405690
 GameObject:
   m_ObjectHideFlags: 0
@@ -17615,6 +17926,9 @@ MonoBehaviour:
   - Laugh
   yawnStates:
   - Yawn
+  whisperStates:
+  - WhisperIn
+  - WhisperLoop
   openShape: mouthOpen
   smileShape: mouthSmile
   jaw: {fileID: 1119063028}
@@ -17630,8 +17944,14 @@ MonoBehaviour:
   smileBool: Smile
   laughClips: []
   talkClips: []
-  yawnClips: []
+  yawnClips:
+  - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
+  whisperClips:
+  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
+  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
+  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
   volume: 0.8
+  whisperVolume: 0.5
 --- !u!1 &1838438740
 GameObject:
   m_ObjectHideFlags: 0
@@ -19641,6 +19961,9 @@ MonoBehaviour:
   - Laugh
   yawnStates:
   - Yawn
+  whisperStates:
+  - WhisperIn
+  - WhisperLoop
   openShape: mouthOpen
   smileShape: mouthSmile
   jaw: {fileID: 0}
@@ -19655,9 +19978,15 @@ MonoBehaviour:
   steadySmile: 60
   smileBool: Smile
   laughClips: []
-  talkClips: []
+  talkClips:
+  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
   yawnClips: []
+  whisperClips:
+  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
+  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
+  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
   volume: 0.8
+  whisperVolume: 0.5
 --- !u!1 &2035489269
 GameObject:
   m_ObjectHideFlags: 0
@@ -40510,3 +40839,4 @@ SceneRoots:
   - {fileID: 620059388}
   - {fileID: 182766367}
   - {fileID: 1055706039}
+  - {fileID: 1006527621}

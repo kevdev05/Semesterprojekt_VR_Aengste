@@ -15,6 +15,8 @@ public class NpcVoice : MonoBehaviour
     public string[] talkStates = { "TalkIn", "TalkLoop" };
     public string[] laughStates = { "Laugh" };
     public string[] yawnStates = { "Yawn" };
+    [Tooltip("Animator states of the whispering NPC (the one listening does not play them).")]
+    public string[] whisperStates = { "WhisperIn", "WhisperLoop" };
 
     [Header("Mouth: blend shapes (on all face meshes)")]
     public string openShape = "mouthOpen";
@@ -48,11 +50,15 @@ public class NpcVoice : MonoBehaviour
     public AudioClip[] talkClips = new AudioClip[0];
     [Tooltip("One of these plays when a yawn starts.")]
     public AudioClip[] yawnClips = new AudioClip[0];
+    [Tooltip("One of these loops while the NPC whispers.")]
+    public AudioClip[] whisperClips = new AudioClip[0];
     [Range(0f, 1f)] public float volume = 0.8f;
+    [Tooltip("Whispering is played this much quieter than the other sounds.")]
+    [Range(0f, 1f)] public float whisperVolume = 0.5f;
 
-    enum Mode { None, Talk, Laugh, Yawn }
+    enum Mode { None, Talk, Laugh, Yawn, Whisper }
 
-    int[] talkHashes, laughHashes, yawnHashes;
+    int[] talkHashes, laughHashes, yawnHashes, whisperHashes;
     SkinnedMeshRenderer[] faces;
     int[] openIndex, smileIndex;
     float open, smile;          // current weights (0-100)
@@ -70,6 +76,7 @@ public class NpcVoice : MonoBehaviour
         talkHashes = Hashes(talkStates);
         laughHashes = Hashes(laughStates);
         yawnHashes = Hashes(yawnStates);
+        whisperHashes = Hashes(whisperStates);
         seed = Random.value * 100f;
         if (jaw != null) jawRest = jaw.localRotation;
 
@@ -154,13 +161,14 @@ public class NpcVoice : MonoBehaviour
             if (Has(laughHashes, info)) { stateTime = Mathf.Clamp01(info.normalizedTime); return Mode.Laugh; }
             if (Has(yawnHashes, info)) { stateTime = Mathf.Clamp01(info.normalizedTime); return Mode.Yawn; }
             if (Has(talkHashes, info)) return Mode.Talk;
+            if (Has(whisperHashes, info)) return Mode.Whisper;   // sound only, the mouth stays as it is
         }
         return Mode.None;
     }
 
     void PlaySound(Mode mode)
     {
-        AudioClip[] clips = mode == Mode.Laugh ? laughClips : mode == Mode.Talk ? talkClips : mode == Mode.Yawn ? yawnClips : null;
+        AudioClip[] clips = mode == Mode.Laugh ? laughClips : mode == Mode.Talk ? talkClips : mode == Mode.Yawn ? yawnClips : mode == Mode.Whisper ? whisperClips : null;
         if (source != null && (mode == Mode.None || source.loop)) source.Stop();
         if (clips == null || clips.Length == 0) return;
 
@@ -175,8 +183,8 @@ public class NpcVoice : MonoBehaviour
             source.maxDistance = 15f;
         }
         source.clip = clips[Random.Range(0, clips.Length)];
-        source.loop = mode == Mode.Talk;
-        source.volume = volume;
+        source.loop = mode == Mode.Talk || mode == Mode.Whisper;
+        source.volume = mode == Mode.Whisper ? volume * whisperVolume : volume;
         source.Play();
     }
 
