@@ -18,8 +18,12 @@ public class SpawnPlayer : MonoBehaviour
 
     private void TeleportPlayer()
     {
-        VrRigReferences rig =
-            FindFirstObjectByType<VrRigReferences>();
+        // Back in SafeSpaceRoom there are two rigs for one frame: the kept one and the scene's copy,
+        // which removes itself. Move the kept one (it lives in DontDestroyOnLoad).
+        VrRigReferences rig = null;
+        foreach (var r in FindObjectsByType<VrRigReferences>(FindObjectsSortMode.None))
+            if (rig == null || r.gameObject.scene.name == "DontDestroyOnLoad")
+                rig = r;
 
         if (rig == null || rig.head == null)
         {

@@ -543,7 +543,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 198584781}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 5
   maxYaw: 70
   maxPitch: 35
@@ -1336,6 +1336,7 @@ Transform:
   m_Children:
   - {fileID: 1288003655}
   - {fileID: 746468236}
+  - {fileID: 1095113764}
   m_Father: {fileID: 1055706039}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &143318063
@@ -1437,8 +1438,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 178531177}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -12.657001, y: 2.299, z: -4.0051804}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -11.31, y: 0, z: -4.0800004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3415,7 +3416,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1729569095}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 5
   maxYaw: 70
   maxPitch: 35
@@ -3900,7 +3901,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1323981349}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 5
   maxYaw: 70
   maxPitch: 35
@@ -9666,6 +9667,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8958913308441320842, guid: 786e93a7190cec04e9c4a67ad0541717, type: 3}
   m_PrefabInstance: {fileID: 1077152781}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1095113763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1095113764}
+  m_Layer: 0
+  m_Name: Patient Head
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1095113764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095113763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.31, y: 1.6, z: -4.0800004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 134708790}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1100467093
 GameObject:
   m_ObjectHideFlags: 0
@@ -11527,7 +11559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1307136210}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 5
   maxYaw: 70
   maxPitch: 35
@@ -12089,7 +12121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 600605031}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 2
   maxYaw: 70
   maxPitch: 35
@@ -12680,7 +12712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 239021218}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 5
   maxYaw: 70
   maxPitch: 35
@@ -17329,7 +17361,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 601700172}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 5
   maxYaw: 70
   maxPitch: 35
@@ -19373,7 +19405,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 1033634302}
-  target: {fileID: 0}
+  target: {fileID: 1095113764}
   rotationSpeed: 2
   maxYaw: 70
   maxPitch: 35
