@@ -1,4 +1,4 @@
-
+using Unity.Netcode;
 using UnityEngine;
 
 /// <summary>
@@ -7,7 +7,7 @@ using UnityEngine;
 /// The aim is calculated from the eye position, not from the head bone's pivot (which sits
 /// at the base of the skull, ~10 cm below the eyes and would make the NPC look over the target).
 /// </summary>
-public class HeadLookAt : MonoBehaviour
+public class HeadLookAt : NetworkBehaviour
 {
     [Header("References")]
     [Tooltip("Head bone. Leave empty to use the humanoid Head bone.")]
@@ -72,6 +72,26 @@ public class HeadLookAt : MonoBehaviour
 
     /// <summary>Seconds the current head turn takes.</summary>
     public float TurnDuration => turnDuration;
+
+    private readonly NetworkVariable<Quaternion> networkHeadRotation =
+    new NetworkVariable<Quaternion>(
+        Quaternion.identity,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    private readonly NetworkVariable<bool> networkHeadRotationReady =
+    new NetworkVariable<bool>(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    private bool headRotationInitialized;
+    private Quaternion clientHeadRotation = Quaternion.identity;
+    private bool clientRotationInitialized;
+
+
 
     /// <summary>Look at the laptop (true) or at the patient (false). The head turns there smoothly.</summary>
     public void LookAtLaptop(bool on)
@@ -200,7 +220,6 @@ public class HeadLookAt : MonoBehaviour
             if (neckBase == null) neckBase = anim.GetBoneTransform(HumanBodyBones.Spine);
         }
         if (neckBase == null) neckBase = body;
-        if (target == null && Camera.main != null) target = Camera.main.transform;
         if (head == null) return;
 
         // Which way does this rig's head bone face? (Rigs differ, so measure it.)
@@ -228,7 +247,40 @@ public class HeadLookAt : MonoBehaviour
 
     void LateUpdate()
     {
-        if (head == null || target == null) return;
+        if (head == null) return;
+
+        // The host publishes the initial pose once the head reference is ready.
+        if (IsSpawned && IsServer && !headRotationInitialized)
+        {
+            networkHeadRotation.Value = head.localRotation;
+            networkHeadRotationReady.Value = true;
+            headRotationInitialized = true;
+        }
+
+        // Clients wait until the host has published a valid pose.
+        if (IsSpawned && !IsServer)
+        {
+            if (!networkHeadRotationReady.Value)
+                return;
+
+            // Initialize once. Do not restart smoothing from the Animator's pose.
+            if (!clientRotationInitialized)
+            {
+                clientHeadRotation = networkHeadRotation.Value;
+                clientRotationInitialized = true;
+            }
+
+            clientHeadRotation = Quaternion.Slerp(
+                clientHeadRotation,
+                networkHeadRotation.Value,
+                1f - Mathf.Exp(-15f * Time.deltaTime)
+            );
+
+            head.localRotation = clientHeadRotation;
+            return;
+        }
+
+        if (target == null) return;
 
         // Split the animated head rotation into a resting pose (aimed at the target) and a gesture (kept on top).
         Quaternion animated = head.rotation;
@@ -273,7 +325,23 @@ public class HeadLookAt : MonoBehaviour
         yaw = Mathf.Lerp(yaw, wantYaw, k);
         pitch = Mathf.Lerp(pitch, wantPitch, k);
 
-        head.rotation = WorldOffset(faceRot, faceYaw + yaw, facePitch + pitch) * rest * gesture;
+        head.rotation = WorldOffset(
+    faceRot,
+    faceYaw + yaw,
+    facePitch + pitch
+) * rest * gesture;
+
+        // The host publishes the resulting local head rotation.
+        if (IsSpawned && IsServer)
+        {
+            if (Quaternion.Angle(
+                networkHeadRotation.Value,
+                head.localRotation
+            ) > 0.25f)
+            {
+                networkHeadRotation.Value = head.localRotation;
+            }
+        }
     }
 
     /// <summary>
@@ -322,4 +390,9 @@ public class HeadLookAt : MonoBehaviour
         Quaternion local = want * Quaternion.Inverse(faceRot);          // in the character's frame
         return body.rotation * local * Quaternion.Inverse(body.rotation); // to world
     }
+
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
+    }   
 }

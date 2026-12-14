@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
 /// <summary>
 /// Keyboard control for the therapist: choose an NPC with a number key, then press a reaction key.
@@ -133,33 +134,68 @@ public class TherapistControl : MonoBehaviour
         foreach (var r in reactions) r.hash = Animator.StringToHash(r.parameter);
     }
 
-    void Start()
+    private bool initialized;
+    private Transform assignedQuestHead;
+
+    private void InitializeHost()
     {
         for (int i = 0; i < npcs.Length; i++)
         {
             var n = npcs[i];
             if (!n.Usable) continue;
+
             n.headLook = n.animator.GetComponent<HeadLookAt>();
-            if (n.headLook != null) heads.Add(n.headLook);
+
+            if (n.headLook != null)
+                heads.Add(n.headLook);
+
             n.nextGlance = Time.time + UnityEngine.Random.Range(2f, lookAtPatient.y);
+
             n.chair = n.animator.GetComponentInParent<ChairSwivel>();
+
             FirstChairMove(n);
+
             n.armFitLayer = n.animator.GetLayerIndex("ArmFit");
+
             n.animator.SetBool(MirrorHash, n.mirrorHeadShake);
-            n.animator.SetFloat(OffsetHash, i / (float)npcs.Length); // so they don't breathe in sync
+            n.animator.SetFloat(OffsetHash, i / (float)npcs.Length);
+
             foreach (var r in reactions)
+            {
                 if (!HasParameter(n.animator, r.hash))
-                    Debug.LogWarning($"TherapistControl: '{n.animator.name}' has no Animator parameter '{r.parameter}'.", this);
+                    Debug.LogWarning(
+                        $"TherapistControl: '{n.animator.name}' has no Animator parameter '{r.parameter}'.",
+                        this
+                    );
+            }
+
             BackToStart(n);
             Apply(n);
         }
+
         RandomOn = randomOnStart;
         ChairsOn = chairsOnStart;
+
+        initialized = true;
         RefreshText();
+
+        Debug.Log("TherapistControl initialized on host.");
     }
 
     void Update()
     {
+        var nm = NetworkManager.Singleton;
+
+        // Do nothing until networking is running as host.
+        if (nm == null || !nm.IsListening || !nm.IsServer)
+            return;
+
+        // Initialize once the host has started.
+        if (!initialized)
+            InitializeHost();
+
+        TryAssignQuestHead();
+
         // A reaction that could not start at once (NPC busy) must not start later by surprise.
         foreach (var t in firedTriggers)
             if (t.Key != null) t.Key.ResetTrigger(t.Value);
@@ -173,7 +209,9 @@ public class TherapistControl : MonoBehaviour
             if (p.trigger == null) Apply(p.npc); else Fire(p.npc, p.trigger);
         }
 
-        UpdateGlances();
+        if (assignedQuestHead != null)
+            UpdateGlances();
+
         UpdateChairs();
 
         var kb = Keyboard.current;
@@ -500,5 +538,40 @@ public class TherapistControl : MonoBehaviour
         GUI.DrawTexture(area, Texture2D.whiteTexture);
         GUI.color = Color.white;
         GUI.Label(area, text, style);
+    }
+
+    private void TryAssignQuestHead()
+    {
+        if (assignedQuestHead != null) return;
+
+        var nm = NetworkManager.Singleton;
+        if (nm == null) return;
+
+        foreach (var client in nm.ConnectedClientsList)
+        {
+            // Ignore the host: the headset is the remote client.
+            if (client.ClientId == NetworkManager.ServerClientId)
+                continue;
+
+            var playerObject = client.PlayerObject;
+            if (playerObject == null)
+                continue;
+
+            var avatar = playerObject.GetComponent<VrAvatar>();
+            if (avatar == null || avatar.Head == null)
+                continue;
+
+            assignedQuestHead = avatar.Head;
+
+            foreach (var n in npcs)
+            {
+                if (n.headLook != null)
+                    n.headLook.SetTarget(assignedQuestHead);
+            }
+
+            Debug.Log("TherapistControl: Quest headset found. NPC head targets assigned.");
+
+            return;
+        }
     }
 }
