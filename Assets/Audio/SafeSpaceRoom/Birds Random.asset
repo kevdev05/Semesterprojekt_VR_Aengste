@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-8387291798838776094
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 811988_blackbird_1
+  m_AudioClip: {fileID: 8300000, guid: d4341a68d3cf26c44ad6eb138d37c2ec, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-5985153887872517794
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 811988_blackbird_3
+  m_AudioClip: {fileID: 8300000, guid: b71df6d9f7cb00946898995f4fad52b2, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-4765642628620614828
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 416529_robin
+  m_AudioClip: {fileID: 8300000, guid: b6bc551ec1bf03448909b1169470dafc, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &2528426133064238246
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 418102_great_tit_1
+  m_AudioClip: {fileID: 8300000, guid: 5d46f92ce9dd5d7489a14f7ed6dc9cfa, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &3076297773109877640
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 418102_great_tit_2
+  m_AudioClip: {fileID: 8300000, guid: adaa872e3e31a3147bf7aef8f230c4ae, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &4450859076124805738
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 418102_great_tit_3
+  m_AudioClip: {fileID: 8300000, guid: 581dfcab20805574aa98a6c255c7d55f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &6060190708120100977
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 811988_blackbird_2
+  m_AudioClip: {fileID: 8300000, guid: d2add812b3d2d5d4d9084ef235a4d3d3, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Birds Random
+  m_Volume: -12
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 10
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: -3, y: 0}
+  m_PitchRandomizationRange: {x: 0, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: -5, y: 5}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -4765642628620614828}
+  - {fileID: 2528426133064238246}
+  - {fileID: 3076297773109877640}
+  - {fileID: 4450859076124805738}
+  - {fileID: -8387291798838776094}
+  - {fileID: 6060190708120100977}
+  - {fileID: -5985153887872517794}
+  - {fileID: 6883248912189959770}
+  m_AvoidRepeatingLast: 3
+  m_PlaybackMode: 2
+  m_TriggerMode: 1
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 0
+  m_VolumeRandomizationEnabled: 1
+  m_PitchRandomizationEnabled: 0
+  m_AutomaticTriggerTimeRandomizationEnabled: 1
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &6883248912189959770
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 811988_blackbird_4
+  m_AudioClip: {fileID: 8300000, guid: 11017bdde3a035448ae4fccaf912d57f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1

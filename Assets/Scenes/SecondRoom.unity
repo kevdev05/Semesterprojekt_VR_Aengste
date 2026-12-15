@@ -1199,15 +1199,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
-  - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
+  - {fileID: 8300000, guid: 35fd5a3251e54b248bd47ad9275edbd7, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &24320998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5692,15 +5691,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &237214922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7612,16 +7610,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
-  talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  talkClips: []
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &286620537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9527,6 +9522,11 @@ PrefabInstance:
 --- !u!4 &350052887 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -6027720092097472302, guid: ec4943619ca921a4ea8c502c95c51796, type: 3}
+  m_PrefabInstance: {fileID: 350052886}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &350052888 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: ec4943619ca921a4ea8c502c95c51796, type: 3}
   m_PrefabInstance: {fileID: 350052886}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &362469325
@@ -12085,6 +12085,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 445039304}
   m_Mesh: {fileID: 5906060364246565630, guid: 7151aa1b1b1d0164b9646a4de1bcddfc, type: 3}
+--- !u!95 &446006143 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 024649acb385e054491ed888fde469f7, type: 3}
+  m_PrefabInstance: {fileID: 1366786697}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &453581105
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13047,15 +13052,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
-  volume: 1
-  whisperVolume: 0.5
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
+  volume: 0.7
+  whisperVolume: 0.3
 --- !u!114 &482727844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20743,15 +20747,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!1 &782627539
 GameObject:
   m_ObjectHideFlags: 0
@@ -23025,15 +23028,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &875195844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26621,15 +26623,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &971897934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27499,15 +27500,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &996201151
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29331,23 +29331,19 @@ MonoBehaviour:
   steadySmile: 60
   smileBool: Smile
   laughClips:
-  - {fileID: 8300000, guid: 2d2b14b7423b8714fb1f6a2b1f2ebf06, type: 3}
-  - {fileID: 8300000, guid: 48a7f2db82c144646ac624e16ed37795, type: 3}
-  - {fileID: 8300000, guid: 14b49c20fa9702a47b3d0ee4367eeea0, type: 3}
-  - {fileID: 8300000, guid: 97d741088fe01ef4689b8cd3fbf5461e, type: 3}
-  - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
-  - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
-  - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
+  - {fileID: 8300000, guid: 418337e11ce92c9448b3213b47c7ff00, type: 3}
+  - {fileID: 8300000, guid: 1a9c19c95eddca143883e382f34fd3ac, type: 3}
+  - {fileID: 8300000, guid: bd55b625e2db14d44a893c584e01db22, type: 3}
+  - {fileID: 8300000, guid: 4a96b89e2eeb1014581dad19476d83b6, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1054991949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34058,15 +34054,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1211493607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37835,7 +37830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
-  animator: {fileID: 0}
+  animator: {fileID: 446006143}
   talkStates:
   - TalkIn
   - TalkLoop
@@ -37868,15 +37863,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1366786701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37892,7 +37886,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkAnimatorExpanded: 0
   AuthorityMode: 0
-  m_Animator: {fileID: 0}
+  m_Animator: {fileID: 446006143}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
     Layer: 1
@@ -37944,7 +37938,91 @@ MonoBehaviour:
     TriggerNameHash: -703988440
     TransitionIndex: 4
   AnimatorParameterEntries:
-    ParameterEntries: []
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 4
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
+    - name: Idle
+      NameHash: 2081823275
+      Synchronize: 1
+      ParameterType: 3
+    - name: WhisperMirror
+      NameHash: -1650267988
+      Synchronize: 1
+      ParameterType: 4
+    - name: NodType
+      NameHash: 299932243
+      Synchronize: 1
+      ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
 --- !u!114 &1366786702
 MonoBehaviour:
@@ -38025,7 +38103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8714e6c3d4c7ded41a2049ee4f0124bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeldProp
-  animator: {fileID: 0}
+  animator: {fileID: 446006143}
   prop: {fileID: 869982756}
   layer: UpperBody
   states:
@@ -42806,23 +42884,19 @@ MonoBehaviour:
   steadySmile: 60
   smileBool: Smile
   laughClips:
-  - {fileID: 8300000, guid: 2d2b14b7423b8714fb1f6a2b1f2ebf06, type: 3}
-  - {fileID: 8300000, guid: 48a7f2db82c144646ac624e16ed37795, type: 3}
-  - {fileID: 8300000, guid: 14b49c20fa9702a47b3d0ee4367eeea0, type: 3}
-  - {fileID: 8300000, guid: 97d741088fe01ef4689b8cd3fbf5461e, type: 3}
-  - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
-  - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
-  - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
+  - {fileID: 8300000, guid: 27bd0de9fcf415a40b5acca7658f010c, type: 3}
+  - {fileID: 8300000, guid: 81b1d6536564dec4a8f8e33bf490a0cb, type: 3}
+  - {fileID: 8300000, guid: f5559e32b92e3ce409764c1a85638dec, type: 3}
+  - {fileID: 8300000, guid: 7e25db904db2259429bbd5353fcedb4c, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!1 &1518384639
 GameObject:
   m_ObjectHideFlags: 0
@@ -43061,7 +43135,7 @@ MonoBehaviour:
     mittel: 4
     hoch: 3
   - label: NPC_17 - Fourth row, Second
-    animator: {fileID: 0}
+    animator: {fileID: 446006143}
     mirrorHeadShake: 0
     startOn: []
     idleCount: 2
@@ -43100,7 +43174,7 @@ MonoBehaviour:
     mittel: 0
     hoch: 4
   - label: NPC_20 - Fourth row, Fifth
-    animator: {fileID: 0}
+    animator: {fileID: 350052888}
     mirrorHeadShake: 0
     startOn: []
     idleCount: 2
@@ -43125,7 +43199,7 @@ MonoBehaviour:
   phoneFor: {x: 8, y: 20}
   phonePause: {x: 2, y: 5}
   gestureGap: 6
-  whisperPairDistance: 1.5
+  whisperPairDistance: 1.8
   whisperSwapChance: 0.5
   idleEvery: {x: 25, y: 60}
   idleGap: 6
@@ -43222,7 +43296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
-  animator: {fileID: 0}
+  animator: {fileID: 350052888}
   talkStates:
   - TalkIn
   - TalkLoop
@@ -43255,15 +43329,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1519416689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43279,7 +43352,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkAnimatorExpanded: 0
   AuthorityMode: 0
-  m_Animator: {fileID: 0}
+  m_Animator: {fileID: 350052888}
   TransitionStateInfoList:
   - IsCrossFadeExit: 0
     Layer: 1
@@ -43331,7 +43404,91 @@ MonoBehaviour:
     TriggerNameHash: -703988440
     TransitionIndex: 4
   AnimatorParameterEntries:
-    ParameterEntries: []
+    ParameterEntries:
+    - name: RubbingArm
+      NameHash: -1696400399
+      Synchronize: 1
+      ParameterType: 4
+    - name: Clap
+      NameHash: -976539311
+      Synchronize: 1
+      ParameterType: 4
+    - name: Thinking
+      NameHash: -2040036074
+      Synchronize: 1
+      ParameterType: 4
+    - name: HeadNod
+      NameHash: 1880700611
+      Synchronize: 1
+      ParameterType: 9
+    - name: HeadShake
+      NameHash: -703988440
+      Synchronize: 1
+      ParameterType: 9
+    - name: Typing
+      NameHash: -695301347
+      Synchronize: 1
+      ParameterType: 4
+    - name: CrossedLegs
+      NameHash: -487459365
+      Synchronize: 1
+      ParameterType: 4
+    - name: FidgetFeet
+      NameHash: 1907624015
+      Synchronize: 1
+      ParameterType: 4
+    - name: MirrorHeadShake
+      NameHash: -790334842
+      Synchronize: 1
+      ParameterType: 4
+    - name: IdleOffset
+      NameHash: 822357063
+      Synchronize: 1
+      ParameterType: 1
+    - name: Whisper
+      NameHash: -2141095780
+      Synchronize: 1
+      ParameterType: 4
+    - name: TalkLoud
+      NameHash: -2105168109
+      Synchronize: 1
+      ParameterType: 4
+    - name: Phone
+      NameHash: -2054244135
+      Synchronize: 1
+      ParameterType: 4
+    - name: ArmsCrossed
+      NameHash: 1410142860
+      Synchronize: 1
+      ParameterType: 4
+    - name: Laugh
+      NameHash: -481006462
+      Synchronize: 1
+      ParameterType: 9
+    - name: Yawn
+      NameHash: 337681741
+      Synchronize: 1
+      ParameterType: 9
+    - name: Idle
+      NameHash: 2081823275
+      Synchronize: 1
+      ParameterType: 3
+    - name: WhisperMirror
+      NameHash: -1650267988
+      Synchronize: 1
+      ParameterType: 4
+    - name: NodType
+      NameHash: 299932243
+      Synchronize: 1
+      ParameterType: 3
+    - name: ShakeType
+      NameHash: -1118784019
+      Synchronize: 1
+      ParameterType: 3
+    - name: Smile
+      NameHash: -1018483701
+      Synchronize: 1
+      ParameterType: 4
   AnimatorParametersExpanded: 0
 --- !u!114 &1519416690
 MonoBehaviour:
@@ -43412,7 +43569,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8714e6c3d4c7ded41a2049ee4f0124bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeldProp
-  animator: {fileID: 0}
+  animator: {fileID: 350052888}
   prop: {fileID: 248528052}
   layer: UpperBody
   states:
@@ -45212,7 +45369,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f7ef598dc9dda6a43902494685470162, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.6
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -45752,15 +45909,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1603675442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47538,16 +47694,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
-  talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  talkClips: []
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1675774538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51032,15 +51185,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &1824583862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52279,15 +52431,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: 13f78e3e84c37634b96a3528c539c250, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
-  volume: 1
-  whisperVolume: 0.5
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
+  volume: 0.8
+  whisperVolume: 0.3
 --- !u!114 &1863091240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55123,15 +55274,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &2000102942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66241,23 +66391,17 @@ MonoBehaviour:
   steadySmile: 60
   smileBool: Smile
   laughClips:
-  - {fileID: 8300000, guid: 2d2b14b7423b8714fb1f6a2b1f2ebf06, type: 3}
-  - {fileID: 8300000, guid: 48a7f2db82c144646ac624e16ed37795, type: 3}
-  - {fileID: 8300000, guid: 14b49c20fa9702a47b3d0ee4367eeea0, type: 3}
-  - {fileID: 8300000, guid: 97d741088fe01ef4689b8cd3fbf5461e, type: 3}
-  - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
-  - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
-  - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
+  - {fileID: 8300000, guid: 5defbfb5afd9e08458bde618ce8f4819, type: 3}
+  - {fileID: 8300000, guid: 5037c9ca41265b946b57e1eb5c74702c, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &3303013074873904759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74432,15 +74576,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
   - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
   talkClips:
-  - {fileID: 8300000, guid: a674963edff463a4d8cf2c3678b15a2e, type: 3}
+  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
+  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
   yawnClips:
   - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
   whisperClips:
-  - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
-  - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
-  - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
+  - {fileID: 8300000, guid: ae0380a864f23004f88839e135b5779d, type: 3}
   volume: 1
-  whisperVolume: 0.5
+  whisperVolume: 0.3
 --- !u!114 &6684016533723298440
 MonoBehaviour:
   m_ObjectHideFlags: 0

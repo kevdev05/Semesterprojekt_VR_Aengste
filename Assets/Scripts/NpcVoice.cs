@@ -186,6 +186,7 @@ public class NpcVoice : MonoBehaviour
         source.loop = mode == Mode.Talk || mode == Mode.Whisper;
         source.volume = mode == Mode.Whisper ? volume * whisperVolume : volume;
         source.Play();
+        if (source.loop) source.timeSamples = Random.Range(0, source.clip.samples);   // not the same words every time
     }
 
     static int[] Hashes(string[] names)
