@@ -7,6 +7,7 @@ public class DoorSceneTrigger : NetworkBehaviour
 {
     [Header("Scene Settings")]
     [SerializeField] private string destinationScene;
+    public GameObject loadingIcon;
 
     private bool transitionStarted;
 
@@ -18,6 +19,7 @@ public class DoorSceneTrigger : NetworkBehaviour
 
     public void RequestTransition()
     {
+        loadingIcon.SetActive(true);
         if (!IsSpawned || transitionStarted)
             return;
 
