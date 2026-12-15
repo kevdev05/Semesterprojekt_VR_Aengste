@@ -12,29 +12,19 @@ public class DoorSceneTrigger : NetworkBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!IsPlayerCollider(other))
-            return;
+        if (IsPlayerCollider(other))
+            RequestTransition();
+    }
 
+    public void RequestTransition()
+    {
         if (!IsSpawned || transitionStarted)
-        {
-            Debug.Log("Checking if transition started!");
             return;
-        }
-            
-        Debug.Log("Continuing!");
 
-        // The host changes the scene directly.
         if (IsServer)
-        {
-            Debug.Log("Server starting!");
             ChangeScene();
-        }
         else
-        {
-            Debug.Log("Client requesting!");
-            // A Quest client asks the host to change the scene.
             RequestSceneChangeServerRpc();
-        }
     }
 
     private bool IsPlayerCollider(Collider other)
@@ -68,17 +58,18 @@ public class DoorSceneTrigger : NetworkBehaviour
         if (transitionStarted)
             return;
 
-        transitionStarted = true;
+        if (!IsServer)
+            return;
 
-        if (NetworkManager.Singleton == null ||
-            !NetworkManager.Singleton.IsServer)
+        if (!Application.CanStreamedLevelBeLoaded(destinationScene))
         {
+            Debug.LogError($"Türziel '{destinationScene}' fehlt in den Build-Szenen.", this);
             return;
         }
 
-        NetworkManager.Singleton.SceneManager.LoadScene(
-            destinationScene,
-            LoadSceneMode.Single
-        );
+        var status = NetworkManager.SceneManager.LoadScene(destinationScene, LoadSceneMode.Single);
+        transitionStarted = status == SceneEventProgressStatus.Started;
+        if (!transitionStarted)
+            Debug.LogWarning($"Szenenwechsel nach {destinationScene}: {status}", this);
     }
 }
