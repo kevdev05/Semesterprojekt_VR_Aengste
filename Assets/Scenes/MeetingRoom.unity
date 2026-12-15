@@ -4155,8 +4155,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
   - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
   - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
-  volume: 0.8
-  whisperVolume: 0.7
+  volume: 1
+  whisperVolume: 0.5
 --- !u!1001 &406616391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13140,8 +13140,8 @@ MonoBehaviour:
   talkClips: []
   yawnClips: []
   whisperClips: []
-  volume: 0.8
-  whisperVolume: 0.7
+  volume: 1
+  whisperVolume: 0.5
 --- !u!1 &1384818030
 GameObject:
   m_ObjectHideFlags: 0
@@ -13413,7 +13413,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1401764434
 Transform:
   m_ObjectHideFlags: 0
@@ -17950,8 +17950,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
   - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
   - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
-  volume: 0.8
-  whisperVolume: 0.7
+  volume: 1
+  whisperVolume: 0.5
 --- !u!1 &1838438740
 GameObject:
   m_ObjectHideFlags: 0
@@ -19985,8 +19985,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a0c83eb61532d824fa01073232a3f9be, type: 3}
   - {fileID: 8300000, guid: c8adcd704e5b79a4aa5c43577d47d347, type: 3}
   - {fileID: 8300000, guid: f333fdad3fc845f47813dd6c5fcf565e, type: 3}
-  volume: 0.8
-  whisperVolume: 0.7
+  volume: 1
+  whisperVolume: 0.5
 --- !u!1 &2035489269
 GameObject:
   m_ObjectHideFlags: 0
