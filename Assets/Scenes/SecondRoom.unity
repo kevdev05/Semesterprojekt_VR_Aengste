@@ -11231,72 +11231,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 419148756}
   m_Mesh: {fileID: -7553716758358721678, guid: 7151aa1b1b1d0164b9646a4de1bcddfc, type: 3}
---- !u!1001 &420062510
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1377072318}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.3000007
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 8.436
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 15.562
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: 'm_Materials.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 2096fd856473a3b46813de6734386dd7, type: 2}
-    - target: {fileID: 919132149155446097, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-      propertyPath: m_Name
-      value: Alberta_Joan_Small
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
---- !u!4 &420062511 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 596be66912212254bb5bc9b4c9fe2469, type: 3}
-  m_PrefabInstance: {fileID: 420062510}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &421110790 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: c1b54d706b582eb41b631d3a0d5ed8d4, type: 3}
@@ -38563,7 +38497,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2030004036}
-  - {fileID: 420062511}
   - {fileID: 645532369}
   - {fileID: 1363573740}
   - {fileID: 1701893896}
