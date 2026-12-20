@@ -1890,7 +1890,7 @@ GameObject:
   - component: {fileID: 781032002}
   - component: {fileID: 781032003}
   m_Layer: 0
-  m_Name: 20 Personen
+  m_Name: 15 Personen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1968,7 +1968,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 781032000}
-  m_Text: 20 Personen
+  m_Text: 15 Personen
   m_OffsetZ: 0
   m_CharacterSize: 0.009
   m_LineSpacing: 1
