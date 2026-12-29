@@ -1123,7 +1123,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 143391854710141422, guid: 5528346d56d18cf46a88bc60d0441411, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5528346d56d18cf46a88bc60d0441411, type: 3}
@@ -10091,6 +10092,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 056a8acf655d13c4480e8bfed22d699b, type: 3}
   m_PrefabInstance: {fileID: 381047996}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &382428156 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 5528346d56d18cf46a88bc60d0441411, type: 3}
+  m_PrefabInstance: {fileID: 471404635}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &388311419
 GameObject:
@@ -23681,7 +23687,7 @@ GameObject:
   m_Component:
   - component: {fileID: 887818792}
   m_Layer: 0
-  m_Name: PhoneProp_12
+  m_Name: PhoneProp12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24352,15 +24358,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 900838205}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.4864089, y: -0.5126027, z: -0.5132313, w: 0.4870713}
-  m_LocalPosition: {x: -9.028929, y: -0.006000042, z: -2.872939}
+  m_LocalRotation: {x: -0.41705808, y: -0.57047975, z: -0.5710189, w: 0.4177952}
+  m_LocalPosition: {x: -7.0800405, y: -0.006000042, z: -3.3333578}
   m_LocalScale: {x: 84.55823, y: 84.55821, z: 94.53582}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2089165074}
   - {fileID: 589639024}
   m_Father: {fileID: 254462679}
-  m_LocalEulerAnglesHint: {x: -89.926, y: 5, z: -90}
+  m_LocalEulerAnglesHint: {x: -89.926, y: 0, z: -107.617}
 --- !u!114 &900838207
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26795,7 +26801,7 @@ GameObject:
   m_Component:
   - component: {fileID: 972166719}
   m_Layer: 0
-  m_Name: PhoneProp
+  m_Name: PhoneProp4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33152,15 +33158,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1184096400}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5069872, y: 0.4935438, z: 0.4931827, w: -0.506112}
-  m_LocalPosition: {x: -8.241868, y: 0, z: -5.996405}
+  m_LocalRotation: {x: 0.5452713, y: 0.4509243, z: 0.45049345, w: -0.5444283}
+  m_LocalPosition: {x: -14.067, y: 0, z: -5.329}
   m_LocalScale: {x: 89.39303, y: 89.393005, z: 90}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1908740626}
   - {fileID: 419112002}
   m_Father: {fileID: 254462679}
-  m_LocalEulerAnglesHint: {x: -89.926, y: -9, z: 272.484}
+  m_LocalEulerAnglesHint: {x: -89.926, y: 0, z: 280.787}
 --- !u!114 &1184096402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35855,7 +35861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 3501963439
   InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
+  m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -36677,14 +36683,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1340287647}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.35812238, y: -0.73777384, z: 0.05493657, w: -0.5695789}
-  m_LocalPosition: {x: -0.00020024492, y: 0.001178347, z: 0.00069172395}
-  m_LocalScale: {x: 0.010760905, y: 0.010760907, z: 0.010761015}
+  m_LocalRotation: {x: -0.6299692, y: 0.7599983, z: 0.044505715, w: 0.15349424}
+  m_LocalPosition: {x: -0.000597, y: 0.001295, z: 0.000139}
+  m_LocalScale: {x: 0.009999997, y: 0.010000006, z: 0.010000103}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1405674573}
-  m_Father: {fileID: 2036250386}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 6654474252430902244}
+  m_LocalEulerAnglesHint: {x: -15.132, y: 169.42, z: -77.902}
 --- !u!1 &1341851341
 GameObject:
   m_ObjectHideFlags: 0
@@ -40622,7 +40628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 3386259730
   InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
+  m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -42861,7 +42867,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TherapistControl
   npcs:
-  - label: NPC_1 - First row, Second
+  - label: NPC_1 - First row, First
     animator: {fileID: 1517080217}
     mirrorHeadShake: 1
     startOn: []
@@ -42871,10 +42877,10 @@ MonoBehaviour:
     shakeCount: 2
     fidgets:
     - FidgetFeet
-    niedrig: 0
+    niedrig: 1
     mittel: 1
     hoch: 5
-  - label: NPC_2 - First row, Third
+  - label: NPC_2 - First row, Second
     animator: {fileID: 237214920}
     mirrorHeadShake: 0
     startOn: []
@@ -42883,11 +42889,11 @@ MonoBehaviour:
     nodCount: 3
     shakeCount: 1
     fidgets: []
-    niedrig: 0
+    niedrig: 1
     mittel: 1
     hoch: 6
-  - label: NPC_3 - First row, Fourth
-    animator: {fileID: 2000102940}
+  - label: NPC_3 - First row, Third
+    animator: {fileID: 3303013074873904762}
     mirrorHeadShake: 1
     startOn: []
     idleCount: 2
@@ -42899,8 +42905,8 @@ MonoBehaviour:
     - RubbingArm
     niedrig: 0
     mittel: 3
-    hoch: 4
-  - label: NPC_4 - First row, First
+    hoch: 3
+  - label: NPC_4 - First row, Fourth
     animator: {fileID: 777145133}
     mirrorHeadShake: 0
     startOn: []
@@ -42911,7 +42917,7 @@ MonoBehaviour:
     fidgets: []
     niedrig: 0
     mittel: 0
-    hoch: 3
+    hoch: 2
   - label: NPC_5 - First row, Fifth
     animator: {fileID: 1824583860}
     mirrorHeadShake: 1
@@ -42923,7 +42929,7 @@ MonoBehaviour:
     fidgets: []
     niedrig: 0
     mittel: 4
-    hoch: 4
+    hoch: 2
   - label: NPC_6 - Second row, First
     animator: {fileID: 482727842}
     mirrorHeadShake: 0
@@ -42936,7 +42942,7 @@ MonoBehaviour:
     - FidgetFeet
     niedrig: 0
     mittel: 3
-    hoch: 2
+    hoch: 4
   - label: NPC_7 - Second row, Second
     animator: {fileID: 286620535}
     mirrorHeadShake: 0
@@ -42962,7 +42968,7 @@ MonoBehaviour:
     - FidgetFeet
     niedrig: 1
     mittel: 4
-    hoch: 3
+    hoch: 2
   - label: NPC_9 - Second row, Fourth
     animator: {fileID: 24320996}
     mirrorHeadShake: 0
@@ -43000,8 +43006,8 @@ MonoBehaviour:
     fidgets:
     - FidgetFeet
     niedrig: 0
-    mittel: 1
-    hoch: 4
+    mittel: 0
+    hoch: 0
   - label: NPC_12 - Third row, Second
     animator: {fileID: 996201149}
     mirrorHeadShake: 0
@@ -43013,8 +43019,8 @@ MonoBehaviour:
     fidgets:
     - FidgetFeet
     niedrig: 0
-    mittel: 1
-    hoch: 3
+    mittel: 0
+    hoch: 4
   - label: NPC_13 - Third row, Third
     animator: {fileID: 971897931}
     mirrorHeadShake: 0
@@ -43027,7 +43033,7 @@ MonoBehaviour:
     - FidgetFeet
     niedrig: 0
     mittel: 3
-    hoch: 4
+    hoch: 3
   - label: NPC_14 - Third row, Fourth
     animator: {fileID: 1863091238}
     mirrorHeadShake: 0
@@ -43039,8 +43045,8 @@ MonoBehaviour:
     fidgets:
     - FidgetFeet
     niedrig: 0
-    mittel: 4
-    hoch: 2
+    mittel: 0
+    hoch: 0
   - label: NPC_15 - Third row, Fifth
     animator: {fileID: 1675774535}
     mirrorHeadShake: 0
@@ -43052,8 +43058,8 @@ MonoBehaviour:
     fidgets:
     - FidgetFeet
     niedrig: 0
-    mittel: 3
-    hoch: 2
+    mittel: 4
+    hoch: 4
   - label: NPC_16 - Fourth row, First
     animator: {fileID: 1603675439}
     mirrorHeadShake: 0
@@ -43064,9 +43070,9 @@ MonoBehaviour:
     shakeCount: 1
     fidgets:
     - FidgetFeet
-    niedrig: 1
-    mittel: 4
-    hoch: 3
+    niedrig: 0
+    mittel: 0
+    hoch: 0
   - label: NPC_17 - Fourth row, Second
     animator: {fileID: 446006143}
     mirrorHeadShake: 0
@@ -43077,11 +43083,11 @@ MonoBehaviour:
     shakeCount: 1
     fidgets:
     - FidgetFeet
-    niedrig: 1
+    niedrig: 0
     mittel: 3
-    hoch: 4
+    hoch: 3
   - label: NPC_18 - Fourth row, Third
-    animator: {fileID: 3303013074873904762}
+    animator: {fileID: 382428156}
     mirrorHeadShake: 0
     startOn: []
     idleCount: 2
@@ -43092,7 +43098,7 @@ MonoBehaviour:
     - FidgetFeet
     niedrig: 0
     mittel: 0
-    hoch: 5
+    hoch: 0
   - label: NPC_19 - Fourth row, Fourth
     animator: {fileID: 6684016533723298443}
     mirrorHeadShake: 0
@@ -43117,8 +43123,8 @@ MonoBehaviour:
     fidgets:
     - FidgetFeet
     niedrig: 0
-    mittel: 3
-    hoch: 4
+    mittel: 0
+    hoch: 0
   stage: 0
   changeStep: {x: 2.5, y: 4}
   nodEvery: {x: 8, y: 20}
@@ -44459,7 +44465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 1292212494
   InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
+  m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -45273,7 +45279,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1589665596
 Transform:
   m_ObjectHideFlags: 0
@@ -46365,15 +46371,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1607902418}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.4897093, y: -0.5111743, z: -0.5106033, w: 0.4880265}
-  m_LocalPosition: {x: -7.330115, y: -0.005000114, z: -5.214139}
+  m_LocalRotation: {x: -0.4825929, y: -0.5178823, z: -0.5173346, w: 0.48090234}
+  m_LocalPosition: {x: -5.245218, y: -0.0050001144, z: -5.157243}
   m_LocalScale: {x: 104.55673, y: 104.55667, z: 104.203285}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1410762114}
   - {fileID: 1375314997}
   m_Father: {fileID: 254462679}
-  m_LocalEulerAnglesHint: {x: -90.145, y: -32.5180053710938, z: -65.00598}
+  m_LocalEulerAnglesHint: {x: -90.143, y: -29.104004, z: -65.00598}
 --- !u!114 &1607902420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50152,7 +50158,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2000102937}
+  - {fileID: 3303013074873904756}
   - {fileID: 6616939581806752290}
   - {fileID: 745284867154132754}
   - {fileID: 7327351567646235198}
@@ -51790,7 +51796,7 @@ Transform:
   m_GameObject: {fileID: 1836767251}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5125899, y: -0.4863954, z: -0.4870848, w: 0.5132442}
-  m_LocalPosition: {x: -9.111472, y: -0.006000042, z: -4.199492}
+  m_LocalPosition: {x: -7.606, y: -0.006000042, z: -4.199492}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -53562,7 +53568,6 @@ Transform:
   - {fileID: 1343295680}
   - {fileID: 564523383}
   - {fileID: 1111595896}
-  - {fileID: 3303013074873904756}
   m_Father: {fileID: 1535525886}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1926884473
@@ -53579,7 +53584,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 1138726369
   InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
+  m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -55027,432 +55032,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3e88debbe6c953345b787a6617fbc0a0, type: 3}
   m_PrefabInstance: {fileID: 1985470338}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &2000102936
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1766925730}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.0092929
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.009292895
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.009292898
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.0002613999
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.000058813952
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.008402263
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.49586248
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.4954168
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.50413686
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.5045083
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 180.995
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -90.047
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -90.004
-      objectReference: {fileID: 0}
-    - target: {fileID: -4802626774311705509, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.039060716
-      objectReference: {fileID: 0}
-    - target: {fileID: -4802626774311705509, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.0018975419
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_Name
-      value: NPC_3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5420033347761576298, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.041655034
-      objectReference: {fileID: 0}
-    - target: {fileID: 5420033347761576298, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.0029114857
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5866666021909216657, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 22100000, guid: 23581195a3c5fb7419ef6665d7c84a81, type: 2}
-    - target: {fileID: 5866666021909216657, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 8504309617613441659, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1340287648}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2000102944}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2000102943}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2000102942}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2000102941}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2000102945}
-  m_SourcePrefab: {fileID: 100100000, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
---- !u!4 &2000102937 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-  m_PrefabInstance: {fileID: 2000102936}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &2000102938 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8385327893941879212, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-  m_PrefabInstance: {fileID: 2000102936}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2000102939 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-  m_PrefabInstance: {fileID: 2000102936}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &2000102940 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-  m_PrefabInstance: {fileID: 2000102936}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2000102941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000102939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6eb82d57625220d4a8532b2b40968b7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NpcVoice
-  animator: {fileID: 2000102940}
-  talkStates:
-  - TalkIn
-  - TalkLoop
-  laughStates:
-  - Laugh
-  yawnStates:
-  - Yawn
-  whisperStates:
-  - WhisperIn
-  - WhisperLoop
-  openShape: mouthOpen
-  smileShape: mouthSmile
-  jaw: {fileID: 237214917}
-  jawAxis: {x: 0, y: 0, z: 1}
-  jawOpenDegrees: 20
-  talkOpen: 55
-  syllablesPerSecond: 4.5
-  laughOpen: 75
-  laughSmile: 90
-  laughPulses: 4
-  yawnOpen: 100
-  steadySmile: 60
-  smileBool: Smile
-  laughClips:
-  - {fileID: 8300000, guid: 2d2b14b7423b8714fb1f6a2b1f2ebf06, type: 3}
-  - {fileID: 8300000, guid: 48a7f2db82c144646ac624e16ed37795, type: 3}
-  - {fileID: 8300000, guid: 14b49c20fa9702a47b3d0ee4367eeea0, type: 3}
-  - {fileID: 8300000, guid: 97d741088fe01ef4689b8cd3fbf5461e, type: 3}
-  - {fileID: 8300000, guid: 3d14bb2cec38fda4ca006848a06ab14c, type: 3}
-  - {fileID: 8300000, guid: 323f327b3fc3e314baccfe322380872d, type: 3}
-  - {fileID: 8300000, guid: 55051093fc80f004f879d6b0b0bef19f, type: 3}
-  talkClips:
-  - {fileID: 8300000, guid: fa724eb0fb59505419fe6fd51bc68248, type: 3}
-  - {fileID: 8300000, guid: af54b4e1fa271354699c9dec1f140dff, type: 3}
-  yawnClips:
-  - {fileID: 8300000, guid: 36a90c18cd79e314cb04386f114437d6, type: 3}
-  whisperClips:
-  - {fileID: 8300000, guid: bb4f32c2e9fc0514b9f16814b15cac0f, type: 3}
-  volume: 1
-  whisperVolume: 0.3
---- !u!114 &2000102942
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000102939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
-  ShowTopMostFoldoutHeaderGroup: 1
-  NetworkAnimatorExpanded: 0
-  AuthorityMode: 0
-  m_Animator: {fileID: 2000102940}
-  TransitionStateInfoList:
-  - IsCrossFadeExit: 0
-    Layer: 1
-    OriginatingState: -1459219776
-    DestinationState: -481006462
-    TransitionDuration: 0.3
-    TriggerNameHash: -481006462
-    TransitionIndex: 5
-  - IsCrossFadeExit: 0
-    Layer: 1
-    OriginatingState: -1459219776
-    DestinationState: 337681741
-    TransitionDuration: 0.5
-    TriggerNameHash: 337681741
-    TransitionIndex: 7
-  - IsCrossFadeExit: 0
-    Layer: 6
-    OriginatingState: -1459219776
-    DestinationState: -1044873690
-    TransitionDuration: 0.12
-    TriggerNameHash: -703988440
-    TransitionIndex: 0
-  - IsCrossFadeExit: 0
-    Layer: 6
-    OriginatingState: -1459219776
-    DestinationState: -154774243
-    TransitionDuration: 0.12
-    TriggerNameHash: 1880700611
-    TransitionIndex: 1
-  - IsCrossFadeExit: 0
-    Layer: 6
-    OriginatingState: -1459219776
-    DestinationState: -2118031989
-    TransitionDuration: 0.12
-    TriggerNameHash: 1880700611
-    TransitionIndex: 2
-  - IsCrossFadeExit: 0
-    Layer: 6
-    OriginatingState: -1459219776
-    DestinationState: 415773745
-    TransitionDuration: 0.12
-    TriggerNameHash: 1880700611
-    TransitionIndex: 3
-  - IsCrossFadeExit: 0
-    Layer: 6
-    OriginatingState: -1459219776
-    DestinationState: -1228976464
-    TransitionDuration: 0.12
-    TriggerNameHash: -703988440
-    TransitionIndex: 4
-  AnimatorParameterEntries:
-    ParameterEntries:
-    - name: RubbingArm
-      NameHash: -1696400399
-      Synchronize: 1
-      ParameterType: 4
-    - name: Clap
-      NameHash: -976539311
-      Synchronize: 1
-      ParameterType: 4
-    - name: Thinking
-      NameHash: -2040036074
-      Synchronize: 1
-      ParameterType: 4
-    - name: HeadNod
-      NameHash: 1880700611
-      Synchronize: 1
-      ParameterType: 9
-    - name: HeadShake
-      NameHash: -703988440
-      Synchronize: 1
-      ParameterType: 9
-    - name: Typing
-      NameHash: -695301347
-      Synchronize: 1
-      ParameterType: 4
-    - name: CrossedLegs
-      NameHash: -487459365
-      Synchronize: 1
-      ParameterType: 4
-    - name: FidgetFeet
-      NameHash: 1907624015
-      Synchronize: 1
-      ParameterType: 4
-    - name: MirrorHeadShake
-      NameHash: -790334842
-      Synchronize: 1
-      ParameterType: 4
-    - name: IdleOffset
-      NameHash: 822357063
-      Synchronize: 1
-      ParameterType: 1
-    - name: Whisper
-      NameHash: -2141095780
-      Synchronize: 1
-      ParameterType: 4
-    - name: TalkLoud
-      NameHash: -2105168109
-      Synchronize: 1
-      ParameterType: 4
-    - name: Phone
-      NameHash: -2054244135
-      Synchronize: 1
-      ParameterType: 4
-    - name: ArmsCrossed
-      NameHash: 1410142860
-      Synchronize: 1
-      ParameterType: 4
-    - name: Laugh
-      NameHash: -481006462
-      Synchronize: 1
-      ParameterType: 9
-    - name: Yawn
-      NameHash: 337681741
-      Synchronize: 1
-      ParameterType: 9
-    - name: Idle
-      NameHash: 2081823275
-      Synchronize: 1
-      ParameterType: 3
-    - name: WhisperMirror
-      NameHash: -1650267988
-      Synchronize: 1
-      ParameterType: 4
-    - name: NodType
-      NameHash: 299932243
-      Synchronize: 1
-      ParameterType: 3
-    - name: ShakeType
-      NameHash: -1118784019
-      Synchronize: 1
-      ParameterType: 3
-    - name: Smile
-      NameHash: -1018483701
-      Synchronize: 1
-      ParameterType: 4
-  AnimatorParametersExpanded: 0
---- !u!114 &2000102943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000102939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0db71c3ac9009894e8d8facbdb641351, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPCHandClippingFix
-  padding: 0.01
-  handRadius: 0.025
-  weight: 1
-  smoothing: 20
-  fixLeftHand: 1
-  fixRightHand: 1
-  bodyParts:
-  - name: Left thigh
-    enabled: 1
-    from: 1
-    to: 3
-    radius: 0.089797124
-    centerOffset: {x: -0.014238867, y: 0.000000015391683, z: 0.014553086}
-  - name: Right thigh
-    enabled: 1
-    from: 2
-    to: 4
-    radius: 0.08897135
-    centerOffset: {x: 0.009731239, y: -0.0000000062215633, z: 0.014908845}
-  - name: Belly
-    enabled: 1
-    from: 0
-    to: 8
-    radius: 0.12377259
-    centerOffset: {x: 0.004800556, y: -0.00051923015, z: -0.0066112247}
-  - name: Chest
-    enabled: 1
-    from: 8
-    to: 9
-    radius: 0.12679192
-    centerOffset: {x: -0.002752724, y: -0.0012451663, z: 0.02348486}
---- !u!114 &2000102944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000102939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1292368c5eda75a41b61288d6abd09d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeadLookAt
-  ShowTopMostFoldoutHeaderGroup: 1
-  head: {fileID: 2000102938}
-  target: {fileID: 279292948}
-  rotationSpeed: 5
-  maxYaw: 70
-  maxPitch: 35
-  fallbackEyeOffset: {x: 0.09, y: 0.09}
-  laptop: {fileID: 288933207}
-  turnTime: 1.5
-  downOffset: {x: 0.35, y: 0.55}
-  gestureTag: HeadGesture
-  gestureStrength: 1
---- !u!114 &2000102945
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000102939}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8714e6c3d4c7ded41a2049ee4f0124bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeldProp
-  animator: {fileID: 2000102940}
-  prop: {fileID: 1340287647}
-  layer: UpperBody
-  states:
-  - PhoneIn
-  - PhoneLoop
 --- !u!1 &2004832266
 GameObject:
   m_ObjectHideFlags: 0
@@ -56514,11 +56093,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2033226373}
   m_Mesh: {fileID: 5906060364246565630, guid: 7151aa1b1b1d0164b9646a4de1bcddfc, type: 3}
---- !u!4 &2036250386 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8504309617613441659, guid: 343cf0ef03c6dd04199431a0cdf977d2, type: 3}
-  m_PrefabInstance: {fileID: 2000102936}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2039428007
 GameObject:
   m_ObjectHideFlags: 0
@@ -57656,7 +57230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
   GlobalObjectIdHash: 602333396
   InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
+  m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
@@ -58888,12 +58462,12 @@ GameObject:
   m_Component:
   - component: {fileID: 2120412214}
   m_Layer: 0
-  m_Name: PhoneProp
+  m_Name: PhoneProp2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2120412214
 Transform:
   m_ObjectHideFlags: 0
@@ -65326,8 +64900,9 @@ GameObject:
   - component: {fileID: 3303013074873904760}
   - component: {fileID: 3303013074873904759}
   - component: {fileID: 3303013074873904758}
+  - component: {fileID: 3303013074873904763}
   m_Layer: 0
-  m_Name: NPC_18
+  m_Name: NPC_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66270,9 +65845,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2782512398150677710}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.49182826, y: 0.50807065, z: 0.5086964, w: 0.49111828}
-  m_LocalPosition: {x: 0.00017989986, y: 0.00021189544, z: -0.008840758}
-  m_LocalScale: {x: 0.010000001, y: 0.010000001, z: 0.010000002}
+  m_LocalRotation: {x: 0.49894226, y: 0.5003845, z: 0.5010554, w: 0.49961525}
+  m_LocalPosition: {x: -0.00038, y: 0.00006, z: -0.0084}
+  m_LocalScale: {x: 0.010000002, y: 0.01, z: 0.009999999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5865513788807036650}
@@ -66285,8 +65860,8 @@ Transform:
   - {fileID: 2046874321221937868}
   - {fileID: 4042700354640661321}
   - {fileID: 249861940963775310}
-  m_Father: {fileID: 1926884472}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 1766925730}
+  m_LocalEulerAnglesHint: {x: -0.165, y: 89.923, z: 90}
 --- !u!114 &3303013074873904758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66577,6 +66152,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3303013074873904763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782512398150677710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8714e6c3d4c7ded41a2049ee4f0124bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeldProp
+  animator: {fileID: 3303013074873904762}
+  prop: {fileID: 1340287647}
+  layer: UpperBody
+  states:
+  - PhoneIn
+  - PhoneLoop
 --- !u!1 &3334326965992511956
 GameObject:
   m_ObjectHideFlags: 0
@@ -74370,6 +73963,7 @@ Transform:
   m_LocalScale: {x: 0.99999905, y: 1.0000002, z: 0.9999995}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1340287648}
   - {fileID: 9202317337471636801}
   - {fileID: 5349562723334533524}
   - {fileID: 2971286574384974743}
